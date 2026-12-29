@@ -45,6 +45,9 @@ Then open http://localhost:8000. Use root-relative paths (`/styles.css`) in
 - **Tabs:** the inactive panel is `hidden="until-found"`, so find-in-page can
   reach it and `script.js` switches tabs on a match. Don't set `display` on a
   hidden panel; use `:not([hidden])`.
+- **CSS or JS changes:** bump `?v=` on `/styles.css` and `/script.js` in
+  `index.html` and `404.html`. Both files are cached for 4 hours, so without a
+  new URL visitors get new HTML with old styles.
 
 The 404 page pulls the Work list from `index.html` at runtime
 (`<div data-include="#work">`), so there's only one copy to edit.

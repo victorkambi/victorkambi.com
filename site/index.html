@@ -15,13 +15,13 @@
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/styles.css?v=20261229" />
     <script>
       // Pick the palette before first paint so #about links don't flash grey.
       if (location.hash === '#about') document.documentElement.dataset.experience = 'about';
     </script>
     <!-- Render-blocking so #about links never paint the Work panel first. -->
-    <script src="/script.js" defer blocking="render"></script>
+    <script src="/script.js?v=20261229" defer blocking="render"></script>
     <noscript>
       <style>.tab-panel[hidden] { display: block; content-visibility: visible; scroll-margin-top: 0; }</style>
     </noscript>
