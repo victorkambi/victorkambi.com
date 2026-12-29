@@ -12,24 +12,71 @@ function setupStagger(scope) {
   });
 }
 
-// Hover highlight: one shared pill that glides between rows.
+// Wide screens with a mouse show one preview at a time beside the Work
+// list (same query as the stage layout in styles.css).
+const splitView = window.matchMedia('(min-width: 72rem) and (hover: hover)');
+
+// Hover highlight: one shared pill that glides between rows. In a list
+// with previews it also picks the preview, and rests on that row.
 function setupHoverList(container) {
+  const rows = [...container.querySelectorAll('.row')];
+  const hasStages = Boolean(container.querySelector('.stage'));
+  const stageOf = (row) => row.nextElementSibling;
   const highlight = document.createElement('div');
   highlight.className = 'hover-highlight';
   container.prepend(highlight);
+  let current = rows[0];
 
-  container.querySelectorAll('.row').forEach((row) => {
-    row.addEventListener('mouseenter', () => {
-      highlight.style.width = row.offsetWidth + 'px';
-      highlight.style.height = row.offsetHeight + 'px';
-      highlight.style.transform = `translate(${row.offsetLeft}px, ${row.offsetTop}px)`;
-      highlight.style.opacity = '1';
-    });
+  const isSplit = () => hasStages && splitView.matches;
+
+  function moveTo(row) {
+    highlight.style.width = row.offsetWidth + 'px';
+    highlight.style.height = row.offsetHeight + 'px';
+    highlight.style.transform = `translate(${row.offsetLeft}px, ${row.offsetTop}px)`;
+    highlight.style.opacity = '1';
+  }
+
+  // Put the pill in place without gliding (first paint, resize).
+  function settle() {
+    if (!current.offsetWidth) return; // tab is hidden
+    highlight.style.transition = 'none';
+    if (isSplit()) moveTo(current);
+    else highlight.style.opacity = '0';
+    void highlight.offsetWidth;
+    highlight.style.transition = '';
+  }
+
+  function activate(row) {
+    current = row;
+    moveTo(row);
+    if (hasStages) rows.forEach((r) => stageOf(r).classList.toggle('is-active', r === row));
+  }
+
+  rows.forEach((row) => {
+    row.addEventListener('mouseenter', () => activate(row));
+    row.addEventListener('focus', () => activate(row));
   });
-
   container.addEventListener('mouseleave', () => {
-    highlight.style.opacity = '0';
+    if (!isSplit()) highlight.style.opacity = '0';
   });
+  container.addEventListener('focusout', (e) => {
+    if (!isSplit() && !container.contains(e.relatedTarget)) highlight.style.opacity = '0';
+  });
+
+  if (!hasStages) return;
+  // Rows without a link still have a preview, so in the split layout the
+  // keyboard has to be able to reach them.
+  const updateFocusable = () => {
+    rows.filter((r) => !r.matches('a')).forEach((r) => {
+      if (splitView.matches) r.tabIndex = 0;
+      else r.removeAttribute('tabindex');
+    });
+    settle();
+  };
+  updateFocusable();
+  splitView.addEventListener('change', updateFocusable);
+  // Covers resizes, late fonts, and coming back from the About tab.
+  new ResizeObserver(settle).observe(container);
 }
 
 setupStagger(document);

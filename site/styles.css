@@ -23,20 +23,22 @@ html[data-experience='work'] {
   --bg: #D9D9D9;
   --bg-elevated: #E8E8E8;
   --text: #171719;
-  --text-muted: rgba(23, 23, 25, .55);
+  --text-muted: rgba(23, 23, 25, .7);
   --border: rgba(23, 23, 25, .16);
   --accent: rgba(23, 23, 25, .5);
   --accent-soft: rgba(23, 23, 25, .08);
+  --nav-idle: rgba(23, 23, 25, .6);
   --nav-active: #000000;
 }
 html[data-experience='about'] {
   --bg: #F9D2D4;
   --bg-elevated: #FFF1F1;
   --text: #2A0407;
-  --text-muted: rgba(42, 4, 7, .6);
+  --text-muted: rgba(42, 4, 7, .72);
   --border: rgba(42, 4, 7, .16);
   --accent: #FF3B3F;
   --accent-soft: rgba(255, 59, 63, .22);
+  --nav-idle: #C81018;
   --nav-active: #000000;
 }
 /* Wide-gamut layer: same palettes authored in display-p3. */
@@ -45,7 +47,7 @@ html[data-experience='about'] {
     --bg: color(display-p3 0.851 0.851 0.851);
     --bg-elevated: color(display-p3 0.91 0.91 0.91);
     --text: color(display-p3 0.09 0.09 0.098);
-    --text-muted: color(display-p3 0.09 0.09 0.098 / .55);
+    --text-muted: color(display-p3 0.09 0.09 0.098 / .7);
     --border: color(display-p3 0.09 0.09 0.098 / .16);
     --accent: color(display-p3 0.09 0.09 0.098 / .5);
     --accent-soft: color(display-p3 0.09 0.09 0.098 / .08);
@@ -54,10 +56,11 @@ html[data-experience='about'] {
     --bg: color(display-p3 0.976 0.824 0.831);
     --bg-elevated: color(display-p3 1 0.945 0.945);
     --text: color(display-p3 0.165 0.016 0.027);
-    --text-muted: color(display-p3 0.165 0.016 0.027 / .6);
+    --text-muted: color(display-p3 0.165 0.016 0.027 / .72);
     --border: color(display-p3 0.165 0.016 0.027 / .16);
     --accent: color(display-p3 1 0.231 0.247);
     --accent-soft: color(display-p3 1 0.231 0.247 / .22);
+    --nav-idle: color(display-p3 0.72 0.1 0.12);
   }
 }
 
@@ -73,6 +76,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
+  font-optical-sizing: auto;
   font-weight: 400;
   font-size: 1rem;
   line-height: 1.6;
@@ -131,20 +135,21 @@ a {
     padding-top: 3.25rem;
   }
 }
-/* The About panel spans the content and socials columns and lays
-   itself out in two tracks (see .about-panel) so its socials sit at
-   the right edge. */
-@media (min-width: 80rem) {
+/* From 72rem the content column runs to the right edge: Work uses it
+   for the preview stage, About (from 80rem) for the socials. */
+@media (min-width: 72rem) {
   .wrap {
     max-width: 84rem;
-    grid-template-columns: minmax(0, 13rem) minmax(0, 36.25rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
   }
-  .content {
-    grid-column: 2 / 4;
-  }
-  .content > .tab-panel:not(.about-panel),
+  .content > .tab-panel:not(.work-panel),
   .content > footer {
     max-width: 36.25rem;
+  }
+}
+@media (min-width: 80rem) {
+  .content > .tab-panel.about-panel {
+    max-width: none;
   }
 }
 
@@ -167,14 +172,15 @@ a {
 .tagline {
   font-size: 1.2rem;
   font-weight: 400;
-  line-height: 1.2em;
+  line-height: 1.25;
   letter-spacing: -0.02em;
+  text-wrap: pretty;
   margin: 0;
   color: var(--text);
 }
 .tagline-sub {
-  color: color-mix(in srgb, var(--text) 55%, transparent);
-  margin-bottom: 1.75rem;
+  color: var(--text-muted);
+  margin: 0.5rem 0 1.75rem;
 }
 .tagline-sub a:hover {
   text-decoration: underline;
@@ -193,7 +199,7 @@ nav.site {
   letter-spacing: -0.01em;
 }
 nav.site a {
-  color: var(--accent);
+  color: var(--nav-idle);
   transition: opacity .15s ease, color .5s ease;
 }
 nav.site a:hover {
@@ -209,6 +215,9 @@ nav.site a.active {
 /* Tab panels */
 .tab-panel {
   padding: 1.25rem 0 3.5rem;
+  /* The panels share ids with the URL hash; keep the browser from
+     scrolling past the name when a page opens on #about. */
+  scroll-margin-top: 100vh;
 }
 .tab-panel.hidden-panel {
   display: none;
@@ -279,7 +288,7 @@ html:not(.is-loading) .rail [data-stagger] > * {
   top: 0;
   width: 0;
   height: 0;
-  background: color-mix(in srgb, var(--accent-soft), var(--bg-elevated));
+  background: var(--bg-elevated);
   border-radius: 0.875rem;
   box-shadow: 0 4px 16px rgba(0, 0, 0, .10), 0 1px 3px rgba(0, 0, 0, .08);
   opacity: 0;
@@ -290,62 +299,218 @@ html:not(.is-loading) .rail [data-stagger] > * {
 .hover-list .row {
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.1875rem;
-  width: max-content;
-  max-width: 100%;
-  padding: 0.5rem 0.75rem;
-  margin: 0.125rem -0.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1rem;
+  align-items: baseline;
+  padding: 0.625rem 0.75rem;
+  margin: 0 -0.75rem;
+  border-radius: 0.875rem;
+  line-height: 1.4;
 }
 .hover-list .row .title {
-  font-size: 1rem;
   font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--text);
-  transition: color .15s ease;
-}
-.hover-list a.row .title {
-  text-decoration: underline;
-  text-decoration-color: var(--border);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
 }
 .hover-list .row .year {
-  font-size: 1rem;
-  font-weight: 500;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
   color: var(--text-muted);
+}
+.hover-list .row .kind {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+.arrow {
+  display: inline-block;
+  color: var(--text-muted);
+  transition: translate .3s var(--ease-out), color .15s ease;
+}
+.hover-list a.row:is(:hover, :focus-visible) .arrow {
+  color: var(--text);
+  translate: 2px -2px;
+}
+
+/* Work previews. Each .row is followed by its .stage. On small or touch
+   screens the stage sits under its row; from 72rem with a mouse all the
+   stages stack in one frame on the right and script.js marks the one
+   that belongs to the current row with .is-active. The page stays
+   neutral, so the colour comes from the work. */
+.stage {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: 4 / 3;
+  margin: 0.25rem 0 1.75rem;
+  border-radius: 1rem;
+  background: var(--stage-bg);
+}
+.stage img {
+  position: absolute;
+  display: block;
+  height: auto;
+}
+.stage figcaption {
+  position: absolute;
+  left: 1rem;
+  top: 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: #fff;
+}
+.stage-console { --stage-bg: #04054D; }
+.stage-jirani { --stage-bg: #55568A; }
+.stage-deck { --stage-bg: #F2C572; }
+.stage-mobile { --stage-bg: #E88C00; }
+.stage-website { --stage-bg: #C5C6E0; }
+.stage-walenje { --stage-bg: #A4FEEF; }
+
+.stage-console img {
+  left: 10%;
+  top: 14%;
+  width: 118%;
+  border-radius: 0.625rem;
+}
+.stage-website img {
+  left: 10%;
+  top: 16%;
+  width: 112%;
+  border-radius: 0.625rem;
+  box-shadow: 0 1.5rem 3rem -1rem rgba(4, 5, 77, .45);
+}
+.stage-deck img {
+  left: 7%;
+  top: 50%;
+  width: 86%;
+  translate: 0 -50%;
+  border-radius: 0.375rem;
+  box-shadow: 0 1.5rem 3rem -1rem rgba(74, 45, 0, .5);
+}
+.stage :is(.back, .front) {
+  width: 38%;
+}
+.stage .back {
+  left: 9%;
+  top: 22%;
+}
+.stage .front {
+  right: 9%;
+  top: 10%;
+}
+.stage-mobile img {
+  filter: drop-shadow(0 1rem 1.5rem rgba(74, 45, 0, .28));
+}
+.stage-jirani img {
+  border-radius: 11% / 5.1%;
+  box-shadow: 0 0 0 0.25rem #111, 0 1.5rem 3rem -1rem rgba(4, 5, 77, .5);
+}
+
+@media (min-width: 72rem) and (hover: hover) {
+  .work-panel {
+    display: grid;
+    grid-template-columns: minmax(20rem, 25rem) minmax(0, 1fr);
+    /* title + one row per item, then slack for the taller stage */
+    grid-template-rows: repeat(7, auto) 1fr;
+    column-gap: clamp(3rem, 5vw, 4.5rem);
+  }
+  .work-panel > :is(.panel-title, .row) {
+    grid-column: 1;
+  }
+  .work-panel > .stage {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    aspect-ratio: auto;
+    height: clamp(26rem, 100dvh - 9rem, 38rem);
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility 0s linear .3s;
+  }
+  .work-panel > .stage.is-active {
+    z-index: 1;
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .stage img {
+    transform: translateY(1.25rem);
+    transition: transform .7s var(--ease-out);
+  }
+  .stage.is-active img {
+    transform: none;
+  }
+  .stage.is-active .front {
+    transition-delay: .05s;
+  }
+  /* The frame is taller than wide here, so devices get bigger. */
+  .stage-console img { top: 22%; width: 118%; }
+  .stage-website img { top: 20%; width: 130%; }
+  .stage :is(.back, .front) { width: 43%; }
+  .stage .back { left: 5%; top: 24%; }
+  .stage .front { right: 5%; top: 12%; }
+  .stage-jirani .back { top: 29%; }
 }
 
 /* About */
 .about-socials {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   width: 100%;
-  font-weight: 500;
-  font-size: 1.5rem;
-  line-height: 2rem;
-  letter-spacing: .01em;
-  padding-bottom: 1.5rem;
+  line-height: 1.5;
+  padding-bottom: 2rem;
   margin-bottom: 2.25rem;
   border-bottom: 1px solid var(--border);
 }
-.about-socials a {
-  color: var(--text);
+.about-socials a:not(.about-cv) {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  padding: 0.375rem 0;
 }
-.about-socials a:hover {
-  text-decoration: underline;
+.about-socials .service {
+  color: var(--text-muted);
+}
+.about-socials .handle {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color .15s ease;
+}
+.about-socials a:is(:hover, :focus-visible) .handle {
+  text-decoration-color: currentColor;
 }
 .about-socials a.about-cv {
-  margin-top: 0.75rem;
+  align-self: flex-start;
+  margin-top: 1.25rem;
+  padding: 0.5rem 1.125rem;
+  border-radius: 99px;
+  background: var(--text);
+  color: var(--bg-elevated);
+  font-weight: 500;
+  transition: background .2s ease, scale .15s ease-out;
+}
+.about-socials a.about-cv:hover {
+  background: var(--nav-idle);
+}
+.about-socials a.about-cv:active {
+  scale: 0.97;
 }
 .about-body > p {
   max-width: 54ch;
   margin: 0 0 0.875rem;
 }
-.about-body > p:last-child {
-  margin-bottom: 0;
+.about-body > p.lead {
+  max-width: none;
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
 }
 .about-body > p a {
   color: color-mix(in srgb, var(--text) 73%, transparent);
@@ -371,7 +536,7 @@ html:not(.is-loading) .rail [data-stagger] > * {
   pointer-events: none;
 }
 .about-body > p a:hover {
-  color: var(--accent);
+  color: var(--nav-idle);
   text-decoration: none;
 }
 .about-body > p a:hover::before {
@@ -379,8 +544,7 @@ html:not(.is-loading) .rail [data-stagger] > * {
 }
 /* At 80rem+ the page grid adds a third column and .content lets this
    panel span columns two and three, so the socials move from the top
-   of the panel to its right-hand side. The track sizes here mirror
-   the .wrap grid. */
+   of the panel to its right-hand side.  */
 @media (min-width: 80rem) {
   .about-panel {
     display: grid;
@@ -402,38 +566,58 @@ html:not(.is-loading) .rail [data-stagger] > * {
   }
 }
 .about-sub {
-  margin-top: 2.25rem;
+  margin-top: 3rem;
 }
-.about-sub .row {
-  padding: 0.25rem 0;
+.about-sub .panel-title {
+  padding-bottom: 0.625rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+/* Facts sit in a narrow left column, content on the right, so dates and
+   skill groups can be scanned down one edge. */
+.about-sub .row,
+.skills-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0.75rem 0;
+}
+@media (min-width: 40rem) {
+  .about-sub .row,
+  .skills-list > div {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+  }
+  .about-sub .row > :not(.year) {
+    grid-column: 2;
+  }
+  .about-sub .row > .year {
+    grid-row: 1;
+  }
 }
 .about-sub .title {
-  font-size: 1rem;
-  font-weight: 400;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--text);
 }
-.about-sub .meta,
-.about-sub .school {
+.about-sub .year {
+  font-size: 0.875rem;
+  line-height: 1.6rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+.about-sub :is(.meta, .school) {
   font-size: 0.875rem;
   color: var(--text-muted);
-}
-.about-sub .school {
-  margin-top: 0.125rem;
-}
-.about-sub .year {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  white-space: nowrap;
 }
 .about-sub .summary {
-  font-size: 0.875rem;
-  color: var(--text-muted);
-  letter-spacing: -.02em;
-  max-width: 46ch;
+  margin-top: 0.375rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  max-width: 50ch;
+  text-wrap: pretty;
 }
 .lang-line {
-  font-size: 1rem;
   margin: 0;
+  padding: 0.75rem 0;
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
@@ -447,12 +631,18 @@ html:not(.is-loading) .rail [data-stagger] > * {
   color: var(--text-muted);
 }
 .skills-list {
-  color: var(--text-muted);
-  line-height: 1.9;
+  margin: 0;
+  line-height: 1.5;
   text-wrap: pretty;
 }
+.skills-list > div {
+  padding: 0.5rem 0;
+}
+.skills-list dd {
+  margin: 0;
+}
 .skill-key {
-  color: var(--text);
+  color: var(--text-muted);
 }
 
 /* 404: the message sits above the homepage's Work list (pulled in by

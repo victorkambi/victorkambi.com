@@ -8,7 +8,8 @@ site/
   index.html   Work list + About panel
   404.html     served by GitHub Pages for any unknown path
   styles.css   all styles (palettes, layout, components)
-  script.js    tab switching (#work / #about), hover highlight, clock
+  script.js    tab switching (#work / #about), hover highlight and previews, clock
+  media/       preview images for the Work list
 ```
 
 ## Preview
@@ -22,8 +23,14 @@ Then open http://localhost:8000. Use root-relative paths (`/styles.css`) in
 
 ## Edit
 
-- **Work item:** copy an `<a class="row">` in `#work` in `index.html`. Use a
-  `<div class="row">` for an item without a public link yet.
+- **Work item:** copy an `<a class="row">` and the `<figure class="stage">` right
+  after it in `#work` in `index.html`. Use a `<div class="row">` for an item
+  without a public link yet. Give the stage a colour (`--stage-bg`) in
+  `styles.css`, and add one to `repeat(7, auto)` in `.work-panel`.
+- **Preview image:** replace the file in `site/media/` and update its `width` and
+  `height` in `index.html`. Only BomaOS Console is drawn from
+  `concepts/shared/screens.js`; drop its "Illustrative screen" caption once it
+  is a real capture.
 - **CV:** replace `site/Victor_Kambi_2026_CV.pdf` (if you rename it, update the
   link in the About panel).
 - **Colours:** the two palettes are `html[data-experience='work'|'about']` at
