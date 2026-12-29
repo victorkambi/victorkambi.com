@@ -31,8 +31,10 @@ Then open http://localhost:8000. Use root-relative paths (`/styles.css`) in
   `height` in `index.html`. Only BomaOS Console is drawn from
   `concepts/shared/screens.js`; drop its "Illustrative screen" caption once it
   is a real capture.
-- **CV:** replace `site/Victor_Kambi_2026_CV.pdf` (if you rename it, update the
-  link in the About panel).
+- **CV:** the link opens a PDF on Google Drive. To update it, open the file in
+  Drive and choose More > File information > Manage versions > Upload new
+  version; the link stays the same. Don't upload it as a new file, because that
+  gets a new link. `site/Victor_Kambi_2026_CV.pdf` stays for old direct links.
 - **Colours:** the two palettes are `html[data-experience='work'|'about']` at
   the top of `styles.css`, with display-p3 versions below.
 
