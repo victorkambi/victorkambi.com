@@ -10,6 +10,7 @@ site/
   styles.css   all styles (palettes, layout, components)
   script.js    tab switching (#work / #about), hover highlight and previews, clock
   media/       preview images for the Work list
+  fonts/       Inter, self-hosted (variable, Latin subset, OFL licence)
 ```
 
 ## Preview
@@ -23,8 +24,9 @@ Then open http://localhost:8000. Use root-relative paths (`/styles.css`) in
 
 ## Edit
 
-- **Work item:** copy an `<a class="row">` and the `<figure class="stage">` right
-  after it in `#work` in `index.html`. Use a `<div class="row">` for an item
+- **Work item:** copy an `<li>` in `.work-list` in `index.html`: an `<a class="row">`
+  with its `<figure class="stage">` right after it. Only the first item's image
+  is `fetchpriority="high"`; the rest are `loading="lazy" fetchpriority="low"`. Use a `<div class="row">` for an item
   without a public link yet. Give the stage a colour (`--stage-bg`) in
   `styles.css`, and add one to `repeat(7, auto)` in `.work-panel`.
 - **Preview image:** replace the file in `site/media/` and update its `width` and
@@ -37,6 +39,12 @@ Then open http://localhost:8000. Use root-relative paths (`/styles.css`) in
   gets a new link. `site/Victor_Kambi_2026_CV.pdf` stays for old direct links.
 - **Colours:** the two palettes are `html[data-experience='work'|'about']` at
   the top of `styles.css`, with display-p3 versions below.
+
+- **Motion:** put movement inside `@media (prefers-reduced-motion: no-preference)`.
+  Colour and opacity transitions can sit outside it.
+- **Tabs:** the inactive panel is `hidden="until-found"`, so find-in-page can
+  reach it and `script.js` switches tabs on a match. Don't set `display` on a
+  hidden panel; use `:not([hidden])`.
 
 The 404 page pulls the Work list from `index.html` at runtime
 (`<div data-include="#work">`), so there's only one copy to edit.

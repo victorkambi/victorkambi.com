@@ -8,7 +8,10 @@ function setupStagger(scope) {
   if (scope.matches?.('[data-stagger]')) containers.unshift(scope);
   containers.forEach((container) => {
     let i = Number(container.dataset.stagger) || 0;
-    [...container.children].forEach((child) => child.style.setProperty('--i', i++));
+    // Each Work list item is a row plus its preview, which enter separately.
+    const items = [...container.children].flatMap((child) =>
+      child.matches('.work-list') ? [...child.querySelectorAll(':scope > li > *')] : [child]);
+    items.forEach((child) => child.style.setProperty('--i', i++));
   });
 }
 
@@ -30,15 +33,17 @@ function setupHoverList(container) {
   const isSplit = () => hasStages && splitView.matches;
 
   function moveTo(row) {
-    highlight.style.width = row.offsetWidth + 'px';
-    highlight.style.height = row.offsetHeight + 'px';
-    highlight.style.transform = `translate(${row.offsetLeft}px, ${row.offsetTop}px)`;
+    // Read everything first, so the writes don't force extra layouts.
+    const { offsetWidth, offsetHeight, offsetLeft, offsetTop } = row;
+    highlight.style.width = `${offsetWidth}px`;
+    highlight.style.height = `${offsetHeight}px`;
+    highlight.style.transform = `translate(${offsetLeft}px, ${offsetTop}px)`;
     highlight.style.opacity = '1';
   }
 
   // Put the pill in place without gliding (first paint, resize).
   function settle() {
-    if (!current.offsetWidth) return; // tab is hidden
+    if (container.hidden) return;
     highlight.style.transition = 'none';
     if (isSplit()) moveTo(current);
     else highlight.style.opacity = '0';
@@ -94,7 +99,7 @@ document.querySelectorAll('[data-include]').forEach(async (slot) => {
     const source = page.querySelector(slot.dataset.include);
     if (!source) return;
     const section = document.importNode(source, true);
-    section.classList.remove('hidden-panel');
+    section.removeAttribute('hidden');
     section.classList.add('focus-in');
     // Continue the entrance after whatever precedes the slot.
     section.dataset.stagger = String(slot.previousElementSibling?.children.length ?? 0);
@@ -113,7 +118,7 @@ const panels = document.querySelectorAll('.tab-panel');
 const themeColor = document.querySelector('meta[name="theme-color"]');
 const THEME_COLORS = { work: '#D9D9D9', about: '#F9D2D4' };
 const EXIT_MS = 260;
-let switching = false;
+let exitTimer;
 
 function tabFromHash() {
   const id = location.hash.slice(1);
@@ -135,13 +140,14 @@ function showPanel(targetId, animate) {
   panels.forEach((panel) => {
     panel.classList.remove('focus-out', 'focus-in');
     if (panel.id === targetId) {
-      panel.classList.remove('hidden-panel');
+      panel.removeAttribute('hidden');
       if (animate) {
         void panel.offsetWidth;
         panel.classList.add('focus-in');
       }
     } else {
-      panel.classList.add('hidden-panel');
+      // Still searchable with find-in-page; see beforematch below.
+      panel.setAttribute('hidden', 'until-found');
     }
   });
 }
@@ -152,21 +158,18 @@ function tabIndex(id) {
 }
 
 function switchTo(targetId) {
-  if (switching || root.dataset.experience === targetId) return;
-  const current = document.querySelector('.tab-panel:not(.hidden-panel)');
+  if (root.dataset.experience === targetId) return;
+  // A click or Back press during the exit animation takes over from it.
+  clearTimeout(exitTimer);
+  const current = document.querySelector('.tab-panel:not([hidden])');
   root.classList.remove('is-loading');
   root.dataset.direction = tabIndex(targetId) > tabIndex(root.dataset.experience) ? 'down' : 'up';
-  switching = true;
   setActive(targetId);
   if (current && !reducedMotion.matches) {
     current.classList.add('focus-out');
-    setTimeout(() => {
-      showPanel(targetId, true);
-      switching = false;
-    }, EXIT_MS);
+    exitTimer = setTimeout(() => showPanel(targetId, true), EXIT_MS);
   } else {
     showPanel(targetId, true);
-    switching = false;
   }
 }
 
@@ -176,13 +179,25 @@ if (navLinks.length) {
       // Update the URL without the browser jumping to the section.
       e.preventDefault();
       const targetId = link.dataset.tab;
-      if (switching || root.dataset.experience === targetId) return;
+      if (root.dataset.experience === targetId) return;
       history.pushState(null, '', `#${targetId}`);
       switchTo(targetId);
     });
   });
 
   window.addEventListener('popstate', () => switchTo(tabFromHash()));
+
+  // Find-in-page matched text in the hidden tab. The browser scrolls to the
+  // match right after this event, so switch at once, without the animation.
+  panels.forEach((panel) => {
+    panel.addEventListener('beforematch', () => {
+      clearTimeout(exitTimer);
+      if (tabFromHash() !== panel.id) history.pushState(null, '', `#${panel.id}`);
+      root.classList.remove('is-loading');
+      setActive(panel.id);
+      showPanel(panel.id, false);
+    });
+  });
 
   const initial = tabFromHash();
   if (initial !== 'work') {

@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="text-scale" content="scale" />
     <title>Victor Kambi — Design &amp; Engineering</title>
     <meta name="description" content="Portfolio of Victor Kambi, Design &amp; Engineering — building backend systems and design systems in Kenya." />
     <link rel="canonical" href="https://victorkambi.com/" />
@@ -13,15 +14,17 @@
     <meta property="og:description" content="Portfolio of Victor Kambi, Design &amp; Engineering — building backend systems and design systems in Kenya." />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
     <script>
       // Pick the palette before first paint so #about links don't flash grey.
       if (location.hash === '#about') document.documentElement.dataset.experience = 'about';
     </script>
-    <script src="/script.js" defer></script>
+    <!-- Render-blocking so #about links never paint the Work panel first. -->
+    <script src="/script.js" defer blocking="render"></script>
+    <noscript>
+      <style>.tab-panel[hidden] { display: block; content-visibility: visible; scroll-margin-top: 0; }</style>
+    </noscript>
   </head>
   <body>
     <div class="wrap">
@@ -42,68 +45,84 @@
       <main class="content">
         <section id="work" class="tab-panel hover-list work-panel focus-in" data-stagger aria-labelledby="work-title">
           <h2 id="work-title" class="panel-title">Professional highlights</h2>
-          <div class="row">
-            <span class="title">BomaOS Console</span>
-            <span class="year">2026</span>
-            <span class="kind">Web console</span>
-          </div>
-          <figure class="stage stage-console is-active">
-            <img src="/media/bomaos-console.webp" width="1500" height="987" alt="BomaOS Console, the payment step of commissioning a property" />
-            <figcaption>Illustrative screen</figcaption>
-          </figure>
-          <div class="row">
-            <span class="title">Jirani Mobile App</span>
-            <span class="year">2026</span>
-            <span class="kind">Tenant app</span>
-          </div>
-          <figure class="stage stage-jirani">
-            <img class="back" src="/media/jirani-welcome.webp" width="740" height="1601" alt="Jirani, the welcome screen" />
-            <img class="front" src="/media/jirani-leases.webp" width="740" height="1601" alt="Jirani, a tenant&#39;s leases and next payment" />
-          </figure>
-          <a class="row" href="https://www.canva.com/design/DAHBHEFMHdI/AhBAxnrkOYuX81kXOo3HcA/view" target="_blank" rel="noopener">
-            <span class="title">Tajji Investor Deck pre-seed round <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="year">2026</span>
-            <span class="kind">Pitch and brand</span>
-          </a>
-          <figure class="stage stage-deck">
-            <img src="/media/investor-deck.webp" width="1250" height="703" alt="Cover of the Tajji investor brief, over a photo of Nairobi" />
-          </figure>
-          <a class="row" href="https://play.google.com/store/apps/details?id=io.tajji.bomaos" target="_blank" rel="noopener">
-            <span class="title">BomaOS Mobile v1.0 <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="year">2025</span>
-            <span class="kind">Landlord app</span>
-          </a>
-          <figure class="stage stage-mobile">
-            <img class="back" src="/media/bomaos-leases.webp" width="738" height="1594" alt="BomaOS Mobile, the list of leases and their rent states" />
-            <img class="front" src="/media/bomaos-lease.webp" width="738" height="1594" alt="BomaOS Mobile, one tenant&#39;s lease" />
-          </figure>
-          <a class="row" href="https://tajji.tech" target="_blank" rel="noopener">
-            <span class="title">Tajji Website Revamped <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="year">2025</span>
-            <span class="kind">Marketing site</span>
-          </a>
-          <figure class="stage stage-website">
-            <img src="/media/tajji-website.webp" width="1235" height="819" alt="Tajji home page: Africa&#39;s Urban Century Runs on Engineered Trust" />
-          </figure>
-          <a class="row" href="https://github.com/victorkambi/Walenje" target="_blank" rel="noopener">
-            <span class="title">Walenje Mobile Pre-Alpha <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="year">2025</span>
-            <span class="kind">Receipts app</span>
-          </a>
-          <figure class="stage stage-walenje">
-            <img class="back" src="/media/walenje-1.webp" width="373" height="811" alt="Walenje, the welcome screen" />
-            <img class="front" src="/media/walenje-2.webp" width="373" height="811" alt="Walenje, choosing a PIN or biometrics" />
-          </figure>
+          <ul class="work-list" role="list">
+            <li>
+              <div class="row">
+                <span class="title">BomaOS Console</span>
+                <span class="year">2026</span>
+                <span class="kind">Web console</span>
+              </div>
+              <figure class="stage stage-console is-active">
+                <img fetchpriority="high" src="/media/bomaos-console.webp" width="1500" height="987" alt="BomaOS Console, the payment step of commissioning a property" />
+                <figcaption>Illustrative screen</figcaption>
+              </figure>
+            </li>
+            <li>
+              <div class="row">
+                <span class="title">Jirani Mobile App</span>
+                <span class="year">2026</span>
+                <span class="kind">Tenant app</span>
+              </div>
+              <figure class="stage stage-jirani">
+                <img loading="lazy" fetchpriority="low" class="back" src="/media/jirani-welcome.webp" width="740" height="1601" alt="Jirani, the welcome screen" />
+                <img loading="lazy" fetchpriority="low" class="front" src="/media/jirani-leases.webp" width="740" height="1601" alt="Jirani, a tenant&#39;s leases and next payment" />
+              </figure>
+            </li>
+            <li>
+              <a class="row" href="https://www.canva.com/design/DAHBHEFMHdI/AhBAxnrkOYuX81kXOo3HcA/view" target="_blank" rel="noopener">
+                <span class="title">Tajji Investor Deck pre-seed round <span class="arrow" aria-hidden="true">↗</span></span>
+                <span class="year">2026</span>
+                <span class="kind">Pitch and brand</span>
+              </a>
+              <figure class="stage stage-deck">
+                <img loading="lazy" fetchpriority="low" src="/media/investor-deck.webp" width="1250" height="703" alt="Cover of the Tajji investor brief, over a photo of Nairobi" />
+              </figure>
+            </li>
+            <li>
+              <a class="row" href="https://play.google.com/store/apps/details?id=io.tajji.bomaos" target="_blank" rel="noopener">
+                <span class="title">BomaOS Mobile v1.0 <span class="arrow" aria-hidden="true">↗</span></span>
+                <span class="year">2025</span>
+                <span class="kind">Landlord app</span>
+              </a>
+              <figure class="stage stage-mobile">
+                <img loading="lazy" fetchpriority="low" class="back" src="/media/bomaos-leases.webp" width="738" height="1594" alt="BomaOS Mobile, the list of leases and their rent states" />
+                <img loading="lazy" fetchpriority="low" class="front" src="/media/bomaos-lease.webp" width="738" height="1594" alt="BomaOS Mobile, one tenant&#39;s lease" />
+              </figure>
+            </li>
+            <li>
+              <a class="row" href="https://tajji.tech" target="_blank" rel="noopener">
+                <span class="title">Tajji Website Revamped <span class="arrow" aria-hidden="true">↗</span></span>
+                <span class="year">2025</span>
+                <span class="kind">Marketing site</span>
+              </a>
+              <figure class="stage stage-website">
+                <img loading="lazy" fetchpriority="low" src="/media/tajji-website.webp" width="1235" height="819" alt="Tajji home page: Africa&#39;s Urban Century Runs on Engineered Trust" />
+              </figure>
+            </li>
+            <li>
+              <a class="row" href="https://github.com/victorkambi/Walenje" target="_blank" rel="noopener">
+                <span class="title">Walenje Mobile Pre-Alpha <span class="arrow" aria-hidden="true">↗</span></span>
+                <span class="year">2025</span>
+                <span class="kind">Receipts app</span>
+              </a>
+              <figure class="stage stage-walenje">
+                <img loading="lazy" fetchpriority="low" class="back" src="/media/walenje-1.webp" width="373" height="811" alt="Walenje, the welcome screen" />
+                <img loading="lazy" fetchpriority="low" class="front" src="/media/walenje-2.webp" width="373" height="811" alt="Walenje, choosing a PIN or biometrics" />
+              </figure>
+            </li>
+          </ul>
         </section>
 
-        <section id="about" class="tab-panel hidden-panel about-panel" aria-label="About">
-          <aside class="about-socials" data-stagger>
-            <a href="https://x.com/TheVictorKambi" target="_blank" rel="noopener"><span class="service">X</span> <span class="handle">@TheVictorKambi</span></a>
-            <a href="https://github.com/victorkambi" target="_blank" rel="noopener"><span class="service">GitHub</span> <span class="handle">/victorkambi</span></a>
-            <a href="https://www.behance.net/victorkambi" target="_blank" rel="noopener"><span class="service">Behance</span> <span class="handle">/victorkambi</span></a>
-            <a href="https://www.figma.com/@victorkambi" target="_blank" rel="noopener"><span class="service">Figma</span> <span class="handle">@victorkambi</span></a>
-            <a href="mailto:victor@victorkambi.com"><span class="service">Email</span> <span class="handle">victor@victorkambi.com</span></a>
-            <a class="about-cv" href="https://drive.google.com/file/d/1WO3mtbp5U2lbGMzW30z1ZYzq6QTCz6Ee/view" target="_blank" rel="noopener">Résumé/CV ↗</a>
+        <section id="about" class="tab-panel about-panel" aria-label="About" hidden="until-found">
+          <aside class="about-socials" aria-label="Profiles and contact">
+            <ul role="list" data-stagger>
+              <li><a href="https://x.com/TheVictorKambi" target="_blank" rel="noopener"><span class="service">X</span> <span class="handle">@TheVictorKambi</span></a></li>
+              <li><a href="https://github.com/victorkambi" target="_blank" rel="noopener"><span class="service">GitHub</span> <span class="handle">/victorkambi</span></a></li>
+              <li><a href="https://www.behance.net/victorkambi" target="_blank" rel="noopener"><span class="service">Behance</span> <span class="handle">/victorkambi</span></a></li>
+              <li><a href="https://www.figma.com/@victorkambi" target="_blank" rel="noopener"><span class="service">Figma</span> <span class="handle">@victorkambi</span></a></li>
+              <li><a href="mailto:victor@victorkambi.com"><span class="service">Email</span> <span class="handle">victor@victorkambi.com</span></a></li>
+              <li><a class="about-cv" href="https://drive.google.com/file/d/1WO3mtbp5U2lbGMzW30z1ZYzq6QTCz6Ee/view" target="_blank" rel="noopener">Résumé/CV ↗</a></li>
+            </ul>
           </aside>
 
           <div class="about-body" data-stagger="2">
@@ -124,19 +143,19 @@
               <h2 class="panel-title">Experience</h2>
               <div class="row">
                 <div class="year">2024 – Present</div>
-                <div class="title">Product Engineer</div>
+                <h3 class="title">Product Engineer</h3>
                 <div class="meta">Tajji Real Estate Limited</div>
                 <div class="summary">Building the backend, design system, and product experience for a real estate platform rethinking property management across Africa.</div>
               </div>
               <div class="row">
                 <div class="year">2023 – 2024</div>
-                <div class="title">Founding Engineer</div>
+                <h3 class="title">Founding Engineer</h3>
                 <div class="meta">Tajji Real Estate Limited, Nairobi</div>
                 <div class="summary">Set up the initial architecture and shipped the first versions of the platform, establishing the engineering and design foundations.</div>
               </div>
               <div class="row">
                 <div class="year">2022</div>
-                <div class="title">Frontend Engineer Intern</div>
+                <h3 class="title">Frontend Engineer Intern</h3>
                 <div class="meta">Emmerce Limited, Nairobi</div>
                 <div class="summary">Designed and developed responsive websites and digital campaigns for consumer brands.</div>
               </div>
@@ -145,13 +164,13 @@
             <div class="about-sub">
               <h2 class="panel-title">Education</h2>
               <div class="row">
-                <div class="title">Bachelor of Science in Computer Science</div>
+                <h3 class="title">Bachelor of Science in Computer Science</h3>
                 <div class="school">Moi University, Eldoret</div>
                 <div class="summary">Relevant coursework included software engineering, algorithms, data structures, and human–computer interaction.</div>
               </div>
               <div class="row">
                 <div class="year">Present</div>
-                <div class="title">UX Design Pathway</div>
+                <h3 class="title">UX Design Pathway</h3>
                 <div class="school">IBM SkillsBuild</div>
                 <div class="summary">Coursework in user research, interaction design, prototyping, and accessibility.</div>
               </div>
