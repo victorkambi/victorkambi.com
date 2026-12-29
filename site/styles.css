@@ -1,8 +1,28 @@
+/* Inter (variable, latin subset), self-hosted. The fallback is Arial
+   scaled to Inter's metrics so text doesn't shift when Inter arrives. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  ascent-override: 90.49%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+  size-adjust: 107.06%;
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
 /* Per-experience palettes: the active nav tab retints the whole site
    (bg, text, borders, accents). Work is Platinum (#D9D9D9), About is
    Strawberry (#FA5053). */
 :root {
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
   --ease-out: cubic-bezier(.19, 1, .22, 1);
   --ease-in-out: cubic-bezier(.45, 0, .4, 1);
 }
@@ -68,9 +88,6 @@ html[data-experience='about'] {
 * {
   box-sizing: border-box;
 }
-html {
-  font-size: 16px;
-}
 body {
   margin: 0;
   background: var(--bg);
@@ -93,15 +110,12 @@ a {
 }
 ::selection {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--text);
 }
-@media (prefers-reduced-motion: reduce) {
-  *,
-  html {
-    transition: none !important;
-    animation: none !important;
-  }
-}
+/* Movement is opt-in: every transform or keyframe animation below sits in
+   a prefers-reduced-motion: no-preference query. Colour and opacity
+   transitions run for everyone. */
+
 /* Soft crossfade between index.html and 404.html where supported. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
@@ -219,8 +233,11 @@ nav.site a.active {
      scrolling past the name when a page opens on #about. */
   scroll-margin-top: 100vh;
 }
-.tab-panel.hidden-panel {
-  display: none;
+/* The inactive panel is hidden="until-found": find-in-page can still reach
+   it, and script.js then switches tabs. Its box stays in the layout, so it
+   must have no padding, and no rule may set display on a [hidden] panel. */
+.tab-panel[hidden] {
+  padding: 0;
 }
 /* Tab transitions. The nav is a vertical list, so motion follows it:
    moving down the list (Work → About) the old panel drifts up and the
@@ -232,8 +249,10 @@ html {
 html[data-direction='up'] {
   --shift: -0.5rem;
 }
-.tab-panel.focus-out {
-  animation: panelOut .26s var(--ease-in-out) forwards;
+@media (prefers-reduced-motion: no-preference) {
+  .tab-panel.focus-out {
+    animation: panelOut .26s var(--ease-in-out) forwards;
+  }
 }
 @keyframes panelOut {
   to {
@@ -246,12 +265,15 @@ html[data-direction='up'] {
    --i on each child of a [data-stagger] container (counting from the
    attribute's value, if any); the delay is capped
    so long panels don't drag. */
-:is(.tab-panel.focus-in[data-stagger], .tab-panel.focus-in [data-stagger]) > :not(.hover-highlight),
-.rail [data-stagger] > * {
-  /* backwards, not both: once finished the rows go back to their own
-     transitions (hover highlight, link hovers) untouched. */
-  animation: rise .7s var(--ease-out) backwards;
-  animation-delay: calc(min(var(--i, 0), 10) * 45ms + var(--stagger-base, 0ms));
+@media (prefers-reduced-motion: no-preference) {
+  :is(.tab-panel.focus-in[data-stagger], .tab-panel.focus-in [data-stagger]) > :not(.hover-highlight, .work-list),
+  .tab-panel.focus-in > .work-list > li > *,
+  .rail [data-stagger] > * {
+    /* backwards, not both: once finished the rows go back to their own
+       transitions (hover highlight, link hovers) untouched. */
+    animation: rise .7s var(--ease-out) backwards;
+    animation-delay: calc(min(var(--i, 0), 10) * 45ms + var(--stagger-base, 0ms));
+  }
 }
 @keyframes rise {
   from {
@@ -264,7 +286,7 @@ html[data-direction='up'] {
 .rail [data-stagger] > * {
   animation-duration: .9s;
 }
-html.is-loading :is(.tab-panel.focus-in[data-stagger], .tab-panel.focus-in [data-stagger]) > * {
+html.is-loading .tab-panel.focus-in {
   --stagger-base: 180ms;
 }
 html:not(.is-loading) .rail [data-stagger] > * {
@@ -279,6 +301,11 @@ html:not(.is-loading) .rail [data-stagger] > * {
 }
 
 /* Work list */
+.work-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 .hover-list {
   position: relative;
 }
@@ -294,7 +321,12 @@ html:not(.is-loading) .rail [data-stagger] > * {
   opacity: 0;
   pointer-events: none;
   z-index: 0;
-  transition: transform .55s cubic-bezier(.34, 1.56, .64, 1), width .55s cubic-bezier(.34, 1.56, .64, 1), height .55s cubic-bezier(.34, 1.56, .64, 1), opacity .2s ease;
+  transition: opacity .2s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hover-list .hover-highlight {
+    transition: transform .55s cubic-bezier(.34, 1.56, .64, 1), width .55s cubic-bezier(.34, 1.56, .64, 1), height .55s cubic-bezier(.34, 1.56, .64, 1), opacity .2s ease;
+  }
 }
 .hover-list .row {
   position: relative;
@@ -326,11 +358,18 @@ html:not(.is-loading) .rail [data-stagger] > * {
 .arrow {
   display: inline-block;
   color: var(--text-muted);
-  transition: translate .3s var(--ease-out), color .15s ease;
+  transition: color .15s ease;
 }
 .hover-list a.row:is(:hover, :focus-visible) .arrow {
   color: var(--text);
-  translate: 2px -2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arrow {
+    transition: translate .3s var(--ease-out), color .15s ease;
+  }
+  .hover-list a.row:is(:hover, :focus-visible) .arrow {
+    translate: 2px -2px;
+  }
 }
 
 /* Work previews. Each .row is followed by its .stage. On small or touch
@@ -408,17 +447,22 @@ html:not(.is-loading) .rail [data-stagger] > * {
 }
 
 @media (min-width: 72rem) and (hover: hover) {
-  .work-panel {
+  .work-panel:not([hidden]) {
     display: grid;
     grid-template-columns: minmax(20rem, 25rem) minmax(0, 1fr);
     /* title + one row per item, then slack for the taller stage */
     grid-template-rows: repeat(7, auto) 1fr;
     column-gap: clamp(3rem, 5vw, 4.5rem);
   }
-  .work-panel > :is(.panel-title, .row) {
+  /* Rows and stages are placed on the panel's grid, not inside the list. */
+  .work-list,
+  .work-list > li {
+    display: contents;
+  }
+  .work-panel :is(.panel-title, .row) {
     grid-column: 1;
   }
-  .work-panel > .stage {
+  .work-panel .stage {
     grid-column: 2;
     grid-row: 1 / -1;
     aspect-ratio: auto;
@@ -428,21 +472,23 @@ html:not(.is-loading) .rail [data-stagger] > * {
     visibility: hidden;
     transition: opacity .3s ease, visibility 0s linear .3s;
   }
-  .work-panel > .stage.is-active {
+  .work-panel .stage.is-active {
     z-index: 1;
     opacity: 1;
     visibility: visible;
     transition-delay: 0s;
   }
-  .stage img {
-    transform: translateY(1.25rem);
-    transition: transform .7s var(--ease-out);
-  }
-  .stage.is-active img {
-    transform: none;
-  }
-  .stage.is-active .front {
-    transition-delay: .05s;
+  @media (prefers-reduced-motion: no-preference) {
+    .stage img {
+      transform: translateY(1.25rem);
+      transition: transform .7s var(--ease-out);
+    }
+    .stage.is-active img {
+      transform: none;
+    }
+    .stage.is-active .front {
+      transition-delay: .05s;
+    }
   }
   /* The frame is taller than wide here, so devices get bigger. */
   .stage-console img { top: 22%; width: 118%; }
@@ -455,16 +501,21 @@ html:not(.is-loading) .rail [data-stagger] > * {
 
 /* About */
 .about-socials {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  width: 100%;
   line-height: 1.5;
   padding-bottom: 2rem;
   margin-bottom: 2.25rem;
   border-bottom: 1px solid var(--border);
 }
+.about-socials ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.about-socials li {
+  display: flex;
+}
 .about-socials a:not(.about-cv) {
+  flex: 1;
   display: grid;
   grid-template-columns: 6rem minmax(0, 1fr);
   padding: 0.375rem 0;
@@ -484,20 +535,24 @@ html:not(.is-loading) .rail [data-stagger] > * {
   text-decoration-color: currentColor;
 }
 .about-socials a.about-cv {
-  align-self: flex-start;
   margin-top: 1.25rem;
   padding: 0.5rem 1.125rem;
   border-radius: 99px;
   background: var(--text);
   color: var(--bg-elevated);
   font-weight: 500;
-  transition: background .2s ease, scale .15s ease-out;
+  transition: background .2s ease;
 }
 .about-socials a.about-cv:hover {
   background: var(--nav-idle);
 }
-.about-socials a.about-cv:active {
-  scale: 0.97;
+@media (prefers-reduced-motion: no-preference) {
+  .about-socials a.about-cv {
+    transition: background .2s ease, scale .15s ease-out;
+  }
+  .about-socials a.about-cv:active {
+    scale: 0.97;
+  }
 }
 .about-body > p {
   max-width: 54ch;
@@ -546,7 +601,7 @@ html:not(.is-loading) .rail [data-stagger] > * {
    panel span columns two and three, so the socials move from the top
    of the panel to its right-hand side.  */
 @media (min-width: 80rem) {
-  .about-panel {
+  .about-panel:not([hidden]) {
     display: grid;
     grid-template-columns: 36.25rem minmax(0, 1fr);
     column-gap: 4.5rem;
@@ -559,7 +614,6 @@ html:not(.is-loading) .rail [data-stagger] > * {
   .about-socials {
     grid-column: 2;
     grid-row: 1;
-    width: auto;
     padding-bottom: 0;
     margin-bottom: 0;
     border-bottom: 0;
@@ -594,6 +648,8 @@ html:not(.is-loading) .rail [data-stagger] > * {
   }
 }
 .about-sub .title {
+  margin: 0;
+  font-size: inherit;
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--text);
@@ -679,5 +735,27 @@ footer {
 @supports (color: color(display-p3 1 0 0)) {
   .p3-note {
     display: block;
+  }
+}
+
+/* Windows High Contrast and similar: backgrounds and shadows are dropped
+   and links share one colour, so state needs lines instead. */
+@media (forced-colors: active) {
+  nav.site a.active {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .hover-list .hover-highlight {
+    border: 2px solid Highlight;
+  }
+  .stage {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  .about-socials a.about-cv {
+    outline: 1px solid LinkText;
+  }
+  .about-socials a.about-cv:focus-visible {
+    outline: 3px solid Highlight;
   }
 }
