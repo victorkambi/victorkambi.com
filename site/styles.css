@@ -206,7 +206,6 @@ nav.site {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.25rem;
-  padding: 0 0 1.5rem;
   font-weight: 500;
   font-size: 1.5rem;
   line-height: 2rem;
@@ -224,6 +223,15 @@ nav.site a.active {
      against the current experience background. */
   color: var(--nav-active, var(--text));
   opacity: 1;
+}
+
+/* Local time, under the nav */
+.clock {
+  min-height: 1.6em;
+  margin: 0.75rem 0 1.5rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
 }
 
 /* Tab panels */
@@ -742,25 +750,6 @@ footer {
   font-weight: 500;
   color: var(--text-muted);
 }
-#local-time {
-  font-variant-numeric: tabular-nums;
-}
-.p3-note {
-  display: none;
-  max-width: 46ch;
-  margin: 0.75rem 0 0;
-  line-height: 1.55;
-}
-.p3-note code {
-  font-family: inherit;
-  color: var(--text);
-}
-@supports (color: color(display-p3 1 0 0)) {
-  .p3-note {
-    display: block;
-  }
-}
-
 /* Windows High Contrast and similar: backgrounds and shadows are dropped
    and links share one colour, so state needs lines instead. */
 @media (forced-colors: active) {

@@ -209,7 +209,7 @@ if (navLinks.length) {
   }
 }
 
-// Footer clock in Nairobi time.
+// Clock under the nav, in Nairobi time.
 const timeEl = document.getElementById('local-time');
 const clockFormatter = new Intl.DateTimeFormat('en-US', {
   timeZone: 'Africa/Nairobi',

@@ -8,7 +8,7 @@ site/
   index.html   Work list + About panel
   404.html     served by GitHub Pages for any unknown path
   styles.css   all styles (palettes, layout, components)
-  script.js    tab switching (#work / #about), hover highlight and previews, clock
+  script.js    tab switching (#work / #about), hover highlight and previews, clock under the nav
   media/       preview images for the Work list
   fonts/       Inter, self-hosted (variable, Latin subset, OFL licence)
 ```

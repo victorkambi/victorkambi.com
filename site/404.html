@@ -9,8 +9,8 @@
     <meta name="theme-color" content="#D9D9D9" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=20261230" />
-    <script src="/script.js?v=20261230" defer></script>
+    <link rel="stylesheet" href="/styles.css?v=20261230b" />
+    <script src="/script.js?v=20261230b" defer></script>
   </head>
   <body>
     <div class="wrap">
@@ -26,6 +26,9 @@
           <a href="/#work">Work</a>
           <a href="/#about">About</a>
         </nav>
+        <div data-stagger="5">
+          <p id="local-time" class="clock"></p>
+        </div>
       </div>
 
       <main class="content">
@@ -41,8 +44,6 @@
 
         <footer>
           <div>Cultivate diligently</div>
-          <div id="local-time"></div>
-          <p class="p3-note">Colors on this website make use of the wide P3 color space to produce rich, deep, amazing color when viewed in a web browser that supports the <code>color(display-p3 R G B)</code> CSS function, like for example Safari, in combination with a wide-gamut display.</p>
         </footer>
       </main>
     </div>
