@@ -25,7 +25,8 @@ Then open http://localhost:8000. Use root-relative paths (`/styles.css`) in
 ## Edit
 
 - **Work item:** copy an `<li>` in `.work-list` in `index.html`: an `<a class="row">`
-  with its `<figure class="stage">` right after it. Only the first item's image
+  with its `<figure class="stage">` and `<p class="note">` right after it. Point the
+  row's `aria-describedby` at the note's id. Only the first item's image
   is `fetchpriority="high"`; the rest are `loading="lazy" fetchpriority="low"`. Use a `<div class="row">` for an item
   without a public link yet. Give the stage a colour (`--stage-bg`) in
   `styles.css`, and add one to `repeat(7, auto)` in `.work-panel`.

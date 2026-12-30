@@ -8,7 +8,7 @@ function setupStagger(scope) {
   if (scope.matches?.('[data-stagger]')) containers.unshift(scope);
   containers.forEach((container) => {
     let i = Number(container.dataset.stagger) || 0;
-    // Each Work list item is a row plus its preview, which enter separately.
+    // Each Work list item is a row, its preview and its note, which enter separately.
     const items = [...container.children].flatMap((child) =>
       child.matches('.work-list') ? [...child.querySelectorAll(':scope > li > *')] : [child]);
     items.forEach((child) => child.style.setProperty('--i', i++));
@@ -24,7 +24,6 @@ const splitView = window.matchMedia('(min-width: 72rem) and (hover: hover)');
 function setupHoverList(container) {
   const rows = [...container.querySelectorAll('.row')];
   const hasStages = Boolean(container.querySelector('.stage'));
-  const stageOf = (row) => row.nextElementSibling;
   const highlight = document.createElement('div');
   highlight.className = 'hover-highlight';
   container.prepend(highlight);
@@ -54,7 +53,10 @@ function setupHoverList(container) {
   function activate(row) {
     current = row;
     moveTo(row);
-    if (hasStages) rows.forEach((r) => stageOf(r).classList.toggle('is-active', r === row));
+    if (hasStages) {
+      rows.forEach((r) => r.parentElement.querySelectorAll('.stage, .note')
+        .forEach((el) => el.classList.toggle('is-active', r === row)));
+    }
   }
 
   rows.forEach((row) => {

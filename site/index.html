@@ -15,13 +15,13 @@
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=20261229" />
+    <link rel="stylesheet" href="/styles.css?v=20261230" />
     <script>
       // Pick the palette before first paint so #about links don't flash grey.
       if (location.hash === '#about') document.documentElement.dataset.experience = 'about';
     </script>
     <!-- Render-blocking so #about links never paint the Work panel first. -->
-    <script src="/script.js?v=20261229" defer blocking="render"></script>
+    <script src="/script.js?v=20261230" defer blocking="render"></script>
     <noscript>
       <style>.tab-panel[hidden] { display: block; content-visibility: visible; scroll-margin-top: 0; }</style>
     </noscript>
@@ -47,7 +47,7 @@
           <h2 id="work-title" class="panel-title">Professional highlights</h2>
           <ul class="work-list" role="list">
             <li>
-              <div class="row">
+              <div class="row" aria-describedby="note-console">
                 <span class="title">BomaOS Console</span>
                 <span class="year">2026</span>
                 <span class="kind">Web console</span>
@@ -56,9 +56,10 @@
                 <img fetchpriority="high" src="/media/bomaos-console.webp" width="1500" height="987" alt="BomaOS Console, the payment step of commissioning a property" />
                 <figcaption>Illustrative screen</figcaption>
               </figure>
+              <p id="note-console" class="note is-active">Where property owners set up their portfolio, choose a plan, pay and invite their team. I built the web app. <span class="made-with">Next.js, React, TypeScript</span></p>
             </li>
             <li>
-              <div class="row">
+              <div class="row" aria-describedby="note-jirani">
                 <span class="title">Jirani Mobile App</span>
                 <span class="year">2026</span>
                 <span class="kind">Tenant app</span>
@@ -67,9 +68,10 @@
                 <img loading="lazy" fetchpriority="low" class="back" src="/media/jirani-welcome.webp" width="740" height="1601" alt="Jirani, the welcome screen" />
                 <img loading="lazy" fetchpriority="low" class="front" src="/media/jirani-leases.webp" width="740" height="1601" alt="Jirani, a tenant&#39;s leases and next payment" />
               </figure>
+              <p id="note-jirani" class="note">Tenants see their leases, invoices and next payment in one place. I built it for Android, iOS and desktop. <span class="made-with">Kotlin, Compose Multiplatform</span></p>
             </li>
             <li>
-              <a class="row" href="https://www.canva.com/design/DAHBHEFMHdI/AhBAxnrkOYuX81kXOo3HcA/view" target="_blank" rel="noopener">
+              <a class="row" aria-describedby="note-deck" href="https://www.canva.com/design/DAHBHEFMHdI/AhBAxnrkOYuX81kXOo3HcA/view" target="_blank" rel="noopener">
                 <span class="title">Tajji Investor Deck pre-seed round <span class="arrow" aria-hidden="true">↗</span></span>
                 <span class="year">2026</span>
                 <span class="kind">Pitch and brand</span>
@@ -77,9 +79,10 @@
               <figure class="stage stage-deck">
                 <img loading="lazy" fetchpriority="low" src="/media/investor-deck.webp" width="1250" height="703" alt="Cover of the Tajji investor brief, over a photo of Nairobi" />
               </figure>
+              <p id="note-deck" class="note">The pitch for Tajji’s pre-seed round. I designed the deck.</p>
             </li>
             <li>
-              <a class="row" href="https://play.google.com/store/apps/details?id=io.tajji.bomaos" target="_blank" rel="noopener">
+              <a class="row" aria-describedby="note-mobile" href="https://play.google.com/store/apps/details?id=io.tajji.bomaos" target="_blank" rel="noopener">
                 <span class="title">BomaOS Mobile v1.0 <span class="arrow" aria-hidden="true">↗</span></span>
                 <span class="year">2025</span>
                 <span class="kind">Landlord app</span>
@@ -88,9 +91,10 @@
                 <img loading="lazy" fetchpriority="low" class="back" src="/media/bomaos-leases.webp" width="738" height="1594" alt="BomaOS Mobile, the list of leases and their rent states" />
                 <img loading="lazy" fetchpriority="low" class="front" src="/media/bomaos-lease.webp" width="738" height="1594" alt="BomaOS Mobile, one tenant&#39;s lease" />
               </figure>
+              <p id="note-mobile" class="note">Landlords manage their properties and tenants, even on a poor connection. I built the app, now on Google Play. <span class="made-with">Kotlin, Compose Multiplatform</span></p>
             </li>
             <li>
-              <a class="row" href="https://tajji.tech" target="_blank" rel="noopener">
+              <a class="row" aria-describedby="note-website" href="https://tajji.tech" target="_blank" rel="noopener">
                 <span class="title">Tajji Website Revamped <span class="arrow" aria-hidden="true">↗</span></span>
                 <span class="year">2025</span>
                 <span class="kind">Marketing site</span>
@@ -98,9 +102,10 @@
               <figure class="stage stage-website">
                 <img loading="lazy" fetchpriority="low" src="/media/tajji-website.webp" width="1235" height="819" alt="Tajji home page: Africa&#39;s Urban Century Runs on Engineered Trust" />
               </figure>
+              <p id="note-website" class="note">Tajji’s public home, explaining the platform to landlords, tenants and investors. I led the design and rebuilt the site.</p>
             </li>
             <li>
-              <a class="row" href="https://github.com/victorkambi/Walenje" target="_blank" rel="noopener">
+              <a class="row" aria-describedby="note-walenje" href="https://github.com/victorkambi/Walenje" target="_blank" rel="noopener">
                 <span class="title">Walenje Mobile Pre-Alpha <span class="arrow" aria-hidden="true">↗</span></span>
                 <span class="year">2025</span>
                 <span class="kind">Receipts app</span>
@@ -109,6 +114,7 @@
                 <img loading="lazy" fetchpriority="low" class="back" src="/media/walenje-1.webp" width="373" height="811" alt="Walenje, the welcome screen" />
                 <img loading="lazy" fetchpriority="low" class="front" src="/media/walenje-2.webp" width="373" height="811" alt="Walenje, choosing a PIN or biometrics" />
               </figure>
+              <p id="note-walenje" class="note">A receipts app for freelancers and sole traders in Kenya, in early development. My own project. <span class="made-with">Kotlin, Compose Multiplatform</span></p>
             </li>
           </ul>
         </section>

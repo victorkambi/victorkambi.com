@@ -382,7 +382,7 @@ html:not(.is-loading) .rail [data-stagger] > * {
   overflow: hidden;
   container-type: inline-size;
   aspect-ratio: 4 / 3;
-  margin: 0.25rem 0 1.75rem;
+  margin: 0.25rem 0 0;
   border-radius: 1rem;
   background: var(--stage-bg);
 }
@@ -406,10 +406,12 @@ html:not(.is-loading) .rail [data-stagger] > * {
 .stage-website { --stage-bg: #C5C6E0; }
 .stage-walenje { --stage-bg: #A4FEEF; }
 
+/* Shown whole: the amounts and the pay button are at its right edge. */
 .stage-console img {
-  left: 10%;
-  top: 14%;
-  width: 118%;
+  left: 5%;
+  top: 52%;
+  width: 90%;
+  translate: 0 -50%;
   border-radius: 0.625rem;
 }
 .stage-website img {
@@ -438,12 +440,26 @@ html:not(.is-loading) .rail [data-stagger] > * {
   right: 9%;
   top: 10%;
 }
-.stage-mobile img {
-  filter: drop-shadow(0 1rem 1.5rem rgba(74, 45, 0, .28));
-}
-.stage-jirani img {
-  border-radius: 11% / 5.1%;
+/* One device frame for every phone. */
+.stage :is(.back, .front) {
+  border-radius: var(--screen-radius, 11% / 5.1%);
   box-shadow: 0 0 0 0.25rem #111, 0 1.5rem 3rem -1rem rgba(4, 5, 77, .5);
+}
+/* These captures have rounder, transparent corners of their own. */
+.stage-mobile { --screen-radius: 17% / 7.9%; }
+
+/* What the project is and Victor's part in it, under its preview. */
+.note {
+  max-width: 54ch;
+  margin: 0.875rem 0 2.5rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.note .made-with {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
 }
 
 @media (min-width: 72rem) and (hover: hover) {
@@ -462,17 +478,25 @@ html:not(.is-loading) .rail [data-stagger] > * {
   .work-panel :is(.panel-title, .row) {
     grid-column: 1;
   }
-  .work-panel .stage {
+  .work-panel {
+    --stage-height: clamp(22rem, 100dvh - 16rem, 32rem);
+  }
+  .work-panel :is(.stage, .note) {
     grid-column: 2;
     grid-row: 1 / -1;
-    aspect-ratio: auto;
-    height: clamp(26rem, 100dvh - 9rem, 38rem);
     margin: 0;
     opacity: 0;
     visibility: hidden;
     transition: opacity .3s ease, visibility 0s linear .3s;
   }
-  .work-panel .stage.is-active {
+  .work-panel .stage {
+    aspect-ratio: auto;
+    height: var(--stage-height);
+  }
+  .work-panel .note {
+    margin-top: calc(var(--stage-height) + 1rem);
+  }
+  .work-panel :is(.stage, .note).is-active {
     z-index: 1;
     opacity: 1;
     visibility: visible;
@@ -491,7 +515,6 @@ html:not(.is-loading) .rail [data-stagger] > * {
     }
   }
   /* The frame is taller than wide here, so devices get bigger. */
-  .stage-console img { top: 22%; width: 118%; }
   .stage-website img { top: 20%; width: 130%; }
   .stage :is(.back, .front) { width: 43%; }
   .stage .back { left: 5%; top: 24%; }
