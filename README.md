@@ -11,6 +11,8 @@ site/
   script.js    tab switching (#work / #about), hover highlight and previews, clock under the nav
   media/       preview images for the Work list
   fonts/       Inter, self-hosted (variable, Latin subset, OFL licence)
+  og.png       1200x630 image shown when the site is shared
+  favicon.*, favicon-96x96.png, apple-touch-icon.png, icon-*.png, site.webmanifest
 ```
 
 ## Preview
@@ -38,6 +40,12 @@ Then open http://localhost:8000. Use root-relative paths (`/styles.css`) in
   Drive and choose More > File information > Manage versions > Upload new
   version; the link stays the same. Don't upload it as a new file, because that
   gets a new link. `site/Victor_Kambi_2026_CV.pdf` stays for old direct links.
+- **Share image:** `concepts/share/og.html` is the source of `site/og.png`. Serve
+  the repo root, capture that page at 1200x630 and keep the PNG under 300 KB.
+  Apps cache it by URL, so give a changed image a new file name (`og-2.png`) in
+  `og:image`. Check the result at https://previewa.link/check?url=victorkambi.com.
+- **Icons:** every PNG and `favicon.ico` is drawn from `favicon.svg`. The Apple
+  and maskable ones are full squares, because the phone rounds them itself.
 - **Colours:** the two palettes are `html[data-experience='work'|'about']` at
   the top of `styles.css`, with display-p3 versions below.
 
