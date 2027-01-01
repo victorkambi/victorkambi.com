@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-experience="work" class="is-loading">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,7 +7,6 @@
     <title>Victor Kambi — Design &amp; Engineering</title>
     <meta name="description" content="Portfolio of Victor Kambi, Design &amp; Engineering — building backend systems and design systems in Kenya." />
     <link rel="canonical" href="https://victorkambi.com/" />
-    <meta name="theme-color" content="#D9D9D9" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://victorkambi.com/" />
     <meta property="og:site_name" content="Victor Kambi" />
@@ -19,200 +18,216 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Victor Kambi. I design and engineer at the intersection of form and function. Beside it, two screens of the Jirani mobile app." />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#fdfdfd" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png" />
     <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/digits.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=20261229" />
-    <script>
-      // Pick the palette before first paint so #about links don't flash grey.
-      if (location.hash === '#about') document.documentElement.dataset.experience = 'about';
-    </script>
-    <!-- Render-blocking so #about links never paint the Work panel first. -->
-    <script src="/script.js?v=20261229" defer blocking="render"></script>
-    <noscript>
-      <style>.tab-panel[hidden] { display: block; content-visibility: visible; scroll-margin-top: 0; }</style>
-    </noscript>
+    <link rel="stylesheet" href="/styles.css?v=20270101" />
+    <script src="/script.js?v=20270101" defer></script>
   </head>
   <body>
-    <div class="wrap">
-      <div class="rail">
-        <div class="identity" data-stagger>
-          <h1 class="name">Victor Kambi</h1>
-          <p class="tagline">I design and engineer at the intersection of form and function.</p>
-          <p class="tagline tagline-sub">Currently, Product Engineer
-            <a href="https://tajji.tech" target="_blank" rel="noopener">@Tajji.</a>
-          </p>
+    <div class="timeline" id="work">
+      <header class="masthead">
+        <div class="pin">
+          <h1>Victor Kambi</h1>
+          <p>Product Engineer <a href="https://tajji.tech" target="_blank" rel="noopener">@Tajji</a></p>
+          <nav id="menu" popover aria-label="Sections">
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="https://drive.google.com/file/d/1WO3mtbp5U2lbGMzW30z1ZYzq6QTCz6Ee/view" target="_blank" rel="noopener">CV</a>
+          </nav>
         </div>
-        <nav class="site" aria-label="Sections" data-stagger="3">
-          <a href="#work" data-tab="work" class="active" aria-current="true">Work</a>
-          <a href="#about" data-tab="about">About</a>
-        </nav>
-      </div>
+        <p class="tagline">I design and engineer at the intersection of form and function.</p>
+      </header>
+      <button class="menu-button" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14" /></svg></button>
 
-      <main class="content">
-        <section id="work" class="tab-panel hover-list work-panel focus-in" data-stagger aria-labelledby="work-title">
-          <h2 id="work-title" class="panel-title">Professional highlights</h2>
-          <ul class="work-list" role="list">
-            <li>
-              <div class="row">
-                <span class="title">BomaOS Console</span>
-                <span class="year">2026</span>
-                <span class="kind">Web console</span>
+      <main>
+        <!-- The century holds for the whole timeline. Each year brings its own two digits. -->
+        <div class="century" aria-hidden="true"><span class="digits">20</span></div>
+        <section class="year" id="y2026" aria-labelledby="y2026-n">
+          <div class="track"><h2 class="digits" id="y2026-n"><span class="vh">20</span>26</h2></div>
+          <ul class="projects" role="list">
+            <li class="project">
+              <div class="film" data-film="console" style="--field: #04054d">
+                <picture>
+                  <source media="(max-width: 47.99rem) and (orientation: portrait) and (prefers-reduced-motion: reduce)" srcset="/films/console-square-calm.avif" width="1080" height="1080" />
+                  <source media="(prefers-reduced-motion: reduce)" srcset="/films/console-wide-calm.avif" />
+                  <source media="(max-width: 47.99rem) and (orientation: portrait)" srcset="/films/console-square.avif" width="1080" height="1080" />
+                  <img src="/films/console-wide.avif" width="1616" height="1080" fetchpriority="high" alt="A plan is chosen, a coupon takes 20 percent off, and the payment opens the welcome card." />
+                </picture>
+                <video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="1616" height="1080" aria-hidden="true" tabindex="-1"></video>
+                <button class="hold" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9.5 8v8M14.5 8v8" /><path class="play" d="M10 8l6 4-6 4z" /></svg></button>
               </div>
-              <figure class="stage stage-console is-active">
-                <img fetchpriority="high" src="/media/bomaos-console.webp" width="1500" height="987" alt="BomaOS Console, the payment step of commissioning a property" />
-                <figcaption>Illustrative screen</figcaption>
-              </figure>
-            </li>
-            <li>
-              <div class="row">
-                <span class="title">Jirani Mobile App</span>
-                <span class="year">2026</span>
-                <span class="kind">Tenant app</span>
+              <div class="words">
+                <h3>BomaOS Console</h3>
+                <small>Illustrative screens</small>
+                <p>The web console where property owners set up their portfolio, choose a plan, pay and invite their team. I&nbsp;built it with Next.js, React and TypeScript.</p>
               </div>
-              <figure class="stage stage-jirani">
-                <img loading="lazy" fetchpriority="low" class="back" src="/media/jirani-welcome.webp" width="740" height="1601" alt="Jirani, the welcome screen" />
-                <img loading="lazy" fetchpriority="low" class="front" src="/media/jirani-leases.webp" width="740" height="1601" alt="Jirani, a tenant&#39;s leases and next payment" />
-              </figure>
             </li>
-            <li>
-              <a class="row" href="https://www.canva.com/design/DAHBHEFMHdI/AhBAxnrkOYuX81kXOo3HcA/view" target="_blank" rel="noopener">
-                <span class="title">Tajji Investor Deck pre-seed round <span class="arrow" aria-hidden="true">↗</span></span>
-                <span class="year">2026</span>
-                <span class="kind">Pitch and brand</span>
-              </a>
-              <figure class="stage stage-deck">
-                <img loading="lazy" fetchpriority="low" src="/media/investor-deck.webp" width="1250" height="703" alt="Cover of the Tajji investor brief, over a photo of Nairobi" />
-              </figure>
+            <li class="project">
+              <div class="film" data-film="jirani" style="--field: #1aa2ee">
+                <picture>
+                  <source media="(max-width: 47.99rem) and (orientation: portrait) and (prefers-reduced-motion: reduce)" srcset="/films/jirani-square-calm.avif" width="1080" height="1080" />
+                  <source media="(prefers-reduced-motion: reduce)" srcset="/films/jirani-wide-calm.avif" />
+                  <source media="(max-width: 47.99rem) and (orientation: portrait)" srcset="/films/jirani-square.avif" width="1080" height="1080" />
+                  <img src="/films/jirani-wide.avif" width="1616" height="1080" loading="lazy" alt="A phone turns to face you. A tap on Login opens the leases, and the amounts due lift off the screen." />
+                </picture>
+                <video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="1616" height="1080" aria-hidden="true" tabindex="-1"></video>
+                <button class="hold" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9.5 8v8M14.5 8v8" /><path class="play" d="M10 8l6 4-6 4z" /></svg></button>
+              </div>
+              <div class="words">
+                <h3>Jirani Mobile App</h3>
+                <p>Tenants see their leases, invoices and next payment in one place. I&nbsp;built it for Android, iOS and desktop with Kotlin and Compose Multiplatform.</p>
+              </div>
             </li>
-            <li>
-              <a class="row" href="https://play.google.com/store/apps/details?id=io.tajji.bomaos" target="_blank" rel="noopener">
-                <span class="title">BomaOS Mobile v1.0 <span class="arrow" aria-hidden="true">↗</span></span>
-                <span class="year">2025</span>
-                <span class="kind">Landlord app</span>
-              </a>
-              <figure class="stage stage-mobile">
-                <img loading="lazy" fetchpriority="low" class="back" src="/media/bomaos-leases.webp" width="738" height="1594" alt="BomaOS Mobile, the list of leases and their rent states" />
-                <img loading="lazy" fetchpriority="low" class="front" src="/media/bomaos-lease.webp" width="738" height="1594" alt="BomaOS Mobile, one tenant&#39;s lease" />
-              </figure>
-            </li>
-            <li>
-              <a class="row" href="https://tajji.tech" target="_blank" rel="noopener">
-                <span class="title">Tajji Website Revamped <span class="arrow" aria-hidden="true">↗</span></span>
-                <span class="year">2025</span>
-                <span class="kind">Marketing site</span>
-              </a>
-              <figure class="stage stage-website">
-                <img loading="lazy" fetchpriority="low" src="/media/tajji-website.webp" width="1235" height="819" alt="Tajji home page: Africa&#39;s Urban Century Runs on Engineered Trust" />
-              </figure>
-            </li>
-            <li>
-              <a class="row" href="https://github.com/victorkambi/Walenje" target="_blank" rel="noopener">
-                <span class="title">Walenje Mobile Pre-Alpha <span class="arrow" aria-hidden="true">↗</span></span>
-                <span class="year">2025</span>
-                <span class="kind">Receipts app</span>
-              </a>
-              <figure class="stage stage-walenje">
-                <img loading="lazy" fetchpriority="low" class="back" src="/media/walenje-1.webp" width="373" height="811" alt="Walenje, the welcome screen" />
-                <img loading="lazy" fetchpriority="low" class="front" src="/media/walenje-2.webp" width="373" height="811" alt="Walenje, choosing a PIN or biometrics" />
-              </figure>
+            <li class="project">
+              <div class="film" data-film="deck" style="--field: #f7dc6b">
+                <picture>
+                  <source media="(max-width: 47.99rem) and (orientation: portrait)" srcset="/films/deck-square.avif" width="1080" height="1080" />
+                  <img src="/films/deck-wide.avif" width="1616" height="1080" loading="lazy" alt="The cover stands in layers, closes into a flat page, moves in on its title, and turns over." />
+                </picture>
+                <video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="1616" height="1080" aria-hidden="true" tabindex="-1"></video>
+                <button class="hold" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9.5 8v8M14.5 8v8" /><path class="play" d="M10 8l6 4-6 4z" /></svg></button>
+              </div>
+              <div class="words">
+                <h3>Tajji Investor Deck</h3>
+                <a href="https://www.canva.com/design/DAHBHEFMHdI/AhBAxnrkOYuX81kXOo3HcA/view" target="_blank" rel="noopener">Open the deck <span class="arrow" aria-hidden="true">↗</span></a>
+                <p>The deck Tajji takes to investors. I&nbsp;designed it, and the logos, posters and brochures too.</p>
+              </div>
             </li>
           </ul>
         </section>
-
-        <section id="about" class="tab-panel about-panel" aria-label="About" hidden="until-found">
-          <aside class="about-socials" aria-label="Profiles and contact">
-            <ul role="list" data-stagger>
-              <li><a href="https://x.com/TheVictorKambi" target="_blank" rel="noopener"><span class="service">X</span> <span class="handle">@TheVictorKambi</span></a></li>
-              <li><a href="https://github.com/victorkambi" target="_blank" rel="noopener"><span class="service">GitHub</span> <span class="handle">/victorkambi</span></a></li>
-              <li><a href="https://www.behance.net/victorkambi" target="_blank" rel="noopener"><span class="service">Behance</span> <span class="handle">/victorkambi</span></a></li>
-              <li><a href="https://www.figma.com/@victorkambi" target="_blank" rel="noopener"><span class="service">Figma</span> <span class="handle">@victorkambi</span></a></li>
-              <li><a href="mailto:victor@victorkambi.com"><span class="service">Email</span> <span class="handle">victor@victorkambi.com</span></a></li>
-              <li><a class="about-cv" href="https://drive.google.com/file/d/1WO3mtbp5U2lbGMzW30z1ZYzq6QTCz6Ee/view" target="_blank" rel="noopener">Résumé/CV ↗</a></li>
-            </ul>
-          </aside>
-
-          <div class="about-body" data-stagger="2">
-            <p class="lead">
-              I'm currently building the backend, design system, and product experience at <a href="https://tajji.tech" target="_blank" rel="noopener">Tajji</a>, a real estate platform rethinking property management across Africa.
-            </p>
-            <p>
-              Previously, I designed and developed responsive websites and digital campaigns for consumer brands at <a href="https://emmerce.io/" target="_blank" rel="noopener">Emmerce</a>.
-            </p>
-            <p>
-              My approach to design is making the mechanical parts have feeling, this makes interaction enjoyable and fun without compromising on performance and efficiency
-            </p>
-            <p>
-              Outside work, you'll usually find me reading philosophy, drawing, or watching and reviewing films.
-            </p>
-
-            <div class="about-sub">
-              <h2 class="panel-title">Experience</h2>
-              <div class="row">
-                <div class="year">2024 – Present</div>
-                <h3 class="title">Product Engineer</h3>
-                <div class="meta">Tajji Real Estate Limited</div>
-                <div class="summary">Building the backend, design system, and product experience for a real estate platform rethinking property management across Africa.</div>
+        <section class="year" id="y2025" aria-labelledby="y2025-n">
+          <div class="track"><h2 class="digits" id="y2025-n"><span class="vh">20</span>25</h2></div>
+          <ul class="projects" role="list">
+            <li class="project">
+              <div class="film" data-film="bomaos" style="--field: #f39a0b">
+                <picture>
+                  <source media="(max-width: 47.99rem) and (orientation: portrait)" srcset="/films/bomaos-square.avif" width="1080" height="1080" />
+                  <img src="/films/bomaos-wide.avif" width="1616" height="1080" loading="lazy" alt="Tenants circle a phone and drop into the list of leases. A tap opens one lease, and its details lift off the screen." />
+                </picture>
+                <video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="1616" height="1080" aria-hidden="true" tabindex="-1"></video>
+                <button class="hold" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9.5 8v8M14.5 8v8" /><path class="play" d="M10 8l6 4-6 4z" /></svg></button>
               </div>
-              <div class="row">
-                <div class="year">2023 – 2024</div>
-                <h3 class="title">Founding Engineer</h3>
-                <div class="meta">Tajji Real Estate Limited, Nairobi</div>
-                <div class="summary">Set up the initial architecture and shipped the first versions of the platform, establishing the engineering and design foundations.</div>
+              <div class="words">
+                <h3>BomaOS Mobile</h3>
+                <a href="https://play.google.com/store/apps/details?id=io.tajji.bomaos" target="_blank" rel="noopener">Google Play <span class="arrow" aria-hidden="true">↗</span></a>
+                <p>Landlords manage their properties and tenants from their phone. I&nbsp;built the app and its offline sync, so they can keep working on a poor connection.</p>
               </div>
-              <div class="row">
-                <div class="year">2022</div>
-                <h3 class="title">Frontend Engineer Intern</h3>
-                <div class="meta">Emmerce Limited, Nairobi</div>
-                <div class="summary">Designed and developed responsive websites and digital campaigns for consumer brands.</div>
+            </li>
+            <li class="project">
+              <div class="film" data-film="walenje" style="--field: #1ffedb">
+                <picture>
+                  <source media="(max-width: 47.99rem) and (orientation: portrait) and (prefers-reduced-motion: reduce)" srcset="/films/walenje-square-calm.avif" width="1080" height="1080" />
+                  <source media="(prefers-reduced-motion: reduce)" srcset="/films/walenje-wide-calm.avif" />
+                  <source media="(max-width: 47.99rem) and (orientation: portrait)" srcset="/films/walenje-square.avif" width="1080" height="1080" />
+                  <img src="/films/walenje-wide.avif" width="1616" height="1080" loading="lazy" alt="The words Create your private wallet fill the frame and land on a phone. A tap turns everything black, and Secure your wallet fills the frame." />
+                </picture>
+                <video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="1616" height="1080" aria-hidden="true" tabindex="-1"></video>
+                <button class="hold" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9.5 8v8M14.5 8v8" /><path class="play" d="M10 8l6 4-6 4z" /></svg></button>
               </div>
-            </div>
-
-            <div class="about-sub">
-              <h2 class="panel-title">Education</h2>
-              <div class="row">
-                <h3 class="title">Bachelor of Science in Computer Science</h3>
-                <div class="school">Moi University, Eldoret</div>
-                <div class="summary">Relevant coursework included software engineering, algorithms, data structures, and human–computer interaction.</div>
+              <div class="words">
+                <h3>Walenje</h3>
+                <a href="https://github.com/victorkambi/Walenje" target="_blank" rel="noopener">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+                <p>My own project, a receipts app for freelancers and sole traders in Kenya. It is still pre-alpha. Onboarding, PIN setup and Android biometric sign-in are in place.</p>
               </div>
-              <div class="row">
-                <div class="year">Present</div>
-                <h3 class="title">UX Design Pathway</h3>
-                <div class="school">IBM SkillsBuild</div>
-                <div class="summary">Coursework in user research, interaction design, prototyping, and accessibility.</div>
+            </li>
+            <li class="project">
+              <div class="film" data-film="website" style="--field: #f0a63c">
+                <picture>
+                  <source media="(max-width: 47.99rem) and (orientation: portrait)" srcset="/films/website-square.avif" width="1080" height="1080" />
+                  <img src="/films/website-wide.avif" width="1616" height="1080" loading="lazy" alt="The home page stands in the air, and its button changes the colour behind it. Then it builds itself again, line by line." />
+                </picture>
+                <video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="1616" height="1080" aria-hidden="true" tabindex="-1"></video>
+                <button class="hold" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9.5 8v8M14.5 8v8" /><path class="play" d="M10 8l6 4-6 4z" /></svg></button>
               </div>
-            </div>
-
-            <div class="about-sub">
-              <h2 class="panel-title">Languages</h2>
-              <p class="lang-line">
-                <span>English</span><span class="lang-level">native</span>
-                <span class="lang-dot">·</span>
-                <span>Swahili</span><span class="lang-level">native</span>
-              </p>
-            </div>
-
-            <div class="about-sub">
-              <h2 class="panel-title">Skills</h2>
-              <dl class="skills-list">
-                <div><dt class="skill-key">Programming</dt><dd>Kotlin, Kotlin Multiplatform, Compose Multiplatform, Java, TypeScript, JavaScript, Swift, SQL</dd></div>
-                <div><dt class="skill-key">Design</dt><dd>Figma, Affinity, Miro, Framer, Editorial Design, Design Systems, Prototyping, Accessibility</dd></div>
-                <div><dt class="skill-key">Backend</dt><dd>Spring Boot, Node.js, Temporal, PostgreSQL, Redis, Docker, Kubernetes, OIDC, OAuth2</dd></div>
-                <div><dt class="skill-key">Frontend</dt><dd>React, Next.js, Vue.js, SvelteKit, Tailwind</dd></div>
-              </dl>
-            </div>
+              <div class="words">
+                <h3>Tajji Website</h3>
+                <a href="https://tajji.tech" target="_blank" rel="noopener">tajji.tech <span class="arrow" aria-hidden="true">↗</span></a>
+                <p>Tajji’s public home, for landlords, tenants and investors. I&nbsp;led the design and rebuilt the site.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="year job" id="y2024" aria-labelledby="y2024-n">
+          <div class="track"><h2 class="digits" id="y2024-n"><span class="vh">20</span>24</h2></div>
+          <div class="words">
+            <h3>Product Engineer</h3>
+            <p>Tajji, Nairobi</p>
+            <p>From here on I&nbsp;build the backend, the design system and the product experience.</p>
           </div>
         </section>
-
-        <footer>
-          <div>Cultivate diligently</div>
-          <div id="local-time"></div>
-          <p class="p3-note">Colors on this website make use of the wide P3 color space to produce rich, deep, amazing color when viewed in a web browser that supports the <code>color(display-p3 R G B)</code> CSS function, like for example Safari, in combination with a wide-gamut display.</p>
-        </footer>
+        <section class="year job" id="y2023" aria-labelledby="y2023-n">
+          <div class="track"><h2 class="digits" id="y2023-n"><span class="vh">20</span>23</h2></div>
+          <div class="words">
+            <h3>Founding Engineer</h3>
+            <p>Tajji, Eldoret</p>
+            <p>I&nbsp;set up the initial architecture and shipped the first versions of the platform.</p>
+          </div>
+        </section>
+        <section class="year job" id="y2022" aria-labelledby="y2022-n">
+          <div class="track"><h2 class="digits" id="y2022-n"><span class="vh">20</span>22</h2></div>
+          <div class="words">
+            <h3>Frontend Engineer Intern</h3>
+            <p>Emmerce, Nairobi</p>
+            <p>I&nbsp;designed and developed responsive websites and digital campaigns for consumer brands.</p>
+          </div>
+        </section>
       </main>
     </div>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="row">
+        <h2 id="about-title">About</h2>
+        <div>
+          <p class="lead">My approach to design is making the mechanical parts have feeling. This makes interaction enjoyable and fun, without compromising on performance and efficiency.</p>
+          <p>I’m currently building the backend, design system and product experience at <a href="https://tajji.tech" target="_blank" rel="noopener">Tajji</a>, a real estate platform rethinking property management across Africa.</p>
+          <p>Outside work, you’ll usually find me reading philosophy, drawing, or watching and reviewing films.</p>
+        </div>
+      </div>
+      <div class="row">
+        <h2>Education</h2>
+        <div class="pair">
+          <div>
+            <h3>BSc in Computer Science</h3>
+            <p>Moi University, Eldoret. Software engineering, algorithms, data structures and human–computer interaction.</p>
+          </div>
+          <div>
+            <h3>UX Design Pathway</h3>
+            <p>IBM SkillsBuild, in progress. User research, interaction design, prototyping and accessibility.</p>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <h2>Skills</h2>
+        <dl class="pair">
+          <div><dt>Programming</dt><dd>Kotlin, Kotlin Multiplatform, Compose Multiplatform, Java, TypeScript, JavaScript, Swift, SQL</dd></div>
+          <div><dt>Design</dt><dd>Figma, Affinity, Miro, Framer, editorial design, design systems, prototyping, accessibility</dd></div>
+          <div><dt>Backend</dt><dd>Spring Boot, Node.js, Temporal, PostgreSQL, Redis, Docker, Kubernetes, OIDC, OAuth2</dd></div>
+          <div><dt>Frontend</dt><dd>React, Next.js, Vue.js, SvelteKit, Tailwind</dd></div>
+          <div><dt>Languages</dt><dd>English and Swahili, both native</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <footer class="row" id="contact">
+      <h2>Contact</h2>
+      <div>
+        <p class="lead"><a href="mailto:victor@victorkambi.com">victor@victorkambi.com</a></p>
+        <ul class="profiles" role="list">
+          <li><a href="https://x.com/TheVictorKambi" target="_blank" rel="noopener">X</a></li>
+          <li><a href="https://github.com/victorkambi" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.behance.net/victorkambi" target="_blank" rel="noopener">Behance</a></li>
+          <li><a href="https://www.figma.com/@victorkambi" target="_blank" rel="noopener">Figma</a></li>
+          <li><a href="https://drive.google.com/file/d/1WO3mtbp5U2lbGMzW30z1ZYzq6QTCz6Ee/view" target="_blank" rel="noopener">CV</a></li>
+        </ul>
+        <p class="sign-off">Cultivate diligently <span id="local-time"></span></p>
+      </div>
+    </footer>
   </body>
 </html>

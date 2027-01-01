@@ -1,16 +1,18 @@
 # victorkambi.com
 
-Victor Kambi's portfolio: one page with Work and About tabs, plus a 404 page.
-It's plain HTML, CSS and JS with no build step, deployed to GitHub Pages.
+Victor Kambi's portfolio: a timeline of work, newest year first, with a short
+film above each project, then About and Contact. Plus a 404 page. It's plain
+HTML, CSS and JS with no build step, deployed to GitHub Pages.
 
 ```
 site/
-  index.html   Work list + About panel
+  index.html   timeline, About, Contact
   404.html     served by GitHub Pages for any unknown path
-  styles.css   all styles (palettes, layout, components)
-  script.js    tab switching (#work / #about), hover highlight and previews, clock
-  media/       preview images for the Work list
-  fonts/       Inter, self-hosted (variable, Latin subset, OFL licence)
+  styles.css   all styles
+  script.js    plays the films, the menu, the clock
+  films/       each film in two shapes and two formats, and its stills
+  fonts/       Inter (variable, Latin subset, OFL licence) and digits.woff2,
+               ten thin Inter digits for the years
   og.png       1200x630 image shown when the site is shared
   favicon.*, favicon-96x96.png, apple-touch-icon.png, icon-*.png, site.webmanifest
 ```
@@ -26,15 +28,27 @@ Then open http://localhost:8000. Use root-relative paths (`/styles.css`) in
 
 ## Edit
 
-- **Work item:** copy an `<li>` in `.work-list` in `index.html`: an `<a class="row">`
-  with its `<figure class="stage">` right after it. Only the first item's image
-  is `fetchpriority="high"`; the rest are `loading="lazy" fetchpriority="low"`. Use a `<div class="row">` for an item
-  without a public link yet. Give the stage a colour (`--stage-bg`) in
-  `styles.css`, and add one to `repeat(7, auto)` in `.work-panel`.
-- **Preview image:** replace the file in `site/media/` and update its `width` and
-  `height` in `index.html`. Only BomaOS Console is drawn from
-  `concepts/shared/screens.js`; drop its "Illustrative screen" caption once it
-  is a real capture.
+- **Project:** copy an `<li class="project">` into its year in `index.html`.
+  `data-film` is the file name of its film, and `--field` is the first colour
+  of the film, shown while it loads. Only the first project's still is
+  `fetchpriority="high"`; the rest are `loading="lazy"`. For a new year, copy a
+  whole `<section class="year">`.
+- **Film:** silent, 60 fps, and the last frame runs into the first. Each needs
+  `<name>-wide` (1616x1080) and `<name>-square` (1080x1080, for phones held
+  upright), both as `.h264.mp4` and `.av1.mp4`. `script.js` picks AV1 only where
+  the device has a decoder chip for it. `<name>-wide.avif` and
+  `<name>-square.avif` must be the exact first frame, because the film takes
+  over from it. `-calm.avif` is an optional better still for visitors who asked
+  for less motion. New version of a film: use a new name, since films are cached.
+- **Encoding**, from a master with an H.264 or better source:
+
+  ```sh
+  C="-color_primaries bt709 -color_trc iec61966-2-1 -colorspace bt709 -color_range tv -movflags +faststart -an"
+  ffmpeg -i master.mp4 -vf crop=1616:1080 -c:v libx264 -preset slow -crf 23 -tune animation -pix_fmt yuv420p $C name-wide.h264.mp4
+  ffmpeg -i master.mp4 -vf crop=1616:1080 -c:v libsvtav1 -preset 5 -crf 41 -pix_fmt yuv420p10le -g 240 $C name-wide.av1.mp4
+  ```
+- **Stand-ins:** the BomaOS Console screens in its film are illustrative and
+  labelled so. Drop the label once it shows the real app.
 - **CV:** the link opens a PDF on Google Drive. To update it, open the file in
   Drive and choose More > File information > Manage versions > Upload new
   version; the link stays the same. Don't upload it as a new file, because that
@@ -45,20 +59,13 @@ Then open http://localhost:8000. Use root-relative paths (`/styles.css`) in
   `og:image`. Check the result at https://previewa.link/check?url=victorkambi.com.
 - **Icons:** every PNG and `favicon.ico` is drawn from `favicon.svg`. The Apple
   and maskable ones are full squares, because the phone rounds them itself.
-- **Colours:** the two palettes are `html[data-experience='work'|'about']` at
-  the top of `styles.css`, with display-p3 versions below.
-
-- **Motion:** put movement inside `@media (prefers-reduced-motion: no-preference)`.
-  Colour and opacity transitions can sit outside it.
-- **Tabs:** the inactive panel is `hidden="until-found"`, so find-in-page can
-  reach it and `script.js` switches tabs on a match. Don't set `display` on a
-  hidden panel; use `:not([hidden])`.
+- **Layout:** the sizes at the top of `styles.css` follow from each other. On
+  wide windows `--hold` is where a year stops, worked out so that a project's
+  name stands on the baseline of the digits. The same two media queries are
+  repeated in `script.js` and in the `<picture>` tags; change them together.
 - **CSS or JS changes:** bump `?v=` on `/styles.css` and `/script.js` in
   `index.html` and `404.html`. Both files are cached for 4 hours, so without a
   new URL visitors get new HTML with old styles.
-
-The 404 page pulls the Work list from `index.html` at runtime
-(`<div data-include="#work">`), so there's only one copy to edit.
 
 ## Concepts
 
