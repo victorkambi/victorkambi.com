@@ -204,15 +204,16 @@ main { position: relative; padding-inline: var(--pad); }
 .is-held .hold .play { display: inline; }
 
 /* ---------- About and contact ---------- */
-.row { padding: 3.5rem var(--pad) 0; display: grid; gap: 1rem; }
+/* A line across the page opens each section. */
+.row { margin-inline: var(--pad); padding-block: 1.5rem 3.5rem; display: grid; gap: 1rem; border-block-start: 1px solid var(--line); }
 .about { margin-block-start: 5rem; }
 .row > div > p + p { margin-block-start: 1em; }
 .row > div > p { max-inline-size: 30em; }
 .row > div > .lead { max-inline-size: 20em; color: var(--ink); font-size: clamp(1.5rem, 1rem + 2.1vw, 4rem); line-height: 1.16; letter-spacing: -.028em; text-wrap: pretty; }
 .lead + p { margin-block-start: 1.5em; }
 /* Education and skills: one row each, the name and then what it covers. */
-.entries > div { display: grid; gap: .25rem 2rem; padding-block: 1rem; border-block-start: 1px solid var(--line); }
-.entries > div:last-child { border-block-end: 1px solid var(--line); }
+.entries { display: grid; gap: 1.5rem; }
+.entries > div { display: grid; gap: .25rem 2rem; }
 .profiles { display: flex; flex-wrap: wrap; gap: 0 1.5em; margin-block-start: .75em; }
 .profiles a { display: inline-flex; align-items: center; min-block-size: 2.75rem; min-inline-size: 1.5rem; }
 footer { padding-block-end: 2rem !important; }
@@ -277,10 +278,9 @@ footer { padding-block-end: 2rem !important; }
   .project + .project { margin-block-start: calc(var(--h) * .6); }
   .project .words { inline-size: var(--fw); }
   .job .words { align-content: start; padding-block: calc(var(--h) - var(--base)) var(--space); }
-  .row { padding: calc(var(--h) * .5) var(--end) 0 var(--pad); }
+  .row { margin-inline: var(--pad) var(--end); padding-block: var(--space) calc(var(--h) * .5); }
   .about { margin-block-start: calc(var(--h) * .5); }
   .row > div > .lead { margin-block-start: -.2em; }
-  .entries { margin-block-start: calc(-1rem - 1px); }
 }
 
 /* ---------- 404 ---------- */
