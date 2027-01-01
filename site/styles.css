@@ -210,7 +210,9 @@ main { position: relative; padding-inline: var(--pad); }
 .row > div > p { max-inline-size: 30em; }
 .row > div > .lead { max-inline-size: 20em; color: var(--ink); font-size: clamp(1.5rem, 1rem + 2.1vw, 4rem); line-height: 1.16; letter-spacing: -.028em; text-wrap: pretty; }
 .lead + p { margin-block-start: 1.5em; }
-.pair { display: grid; gap: 1.5rem 2rem; }
+/* Education and skills: one row each, the name and then what it covers. */
+.entries > div { display: grid; gap: .25rem 2rem; padding-block: 1rem; border-block-start: 1px solid var(--line); }
+.entries > div:last-child { border-block-end: 1px solid var(--line); }
 .profiles { display: flex; flex-wrap: wrap; gap: 0 1.5em; margin-block-start: .75em; }
 .profiles a { display: inline-flex; align-items: center; min-block-size: 2.75rem; min-inline-size: 1.5rem; }
 footer { padding-block-end: 2rem !important; }
@@ -219,7 +221,7 @@ footer { padding-block-end: 2rem !important; }
 /* A tablet held upright has room for the wide film. */
 @media (min-width: 48rem) {
   :root { --fw: min(var(--col), 75svh); --fh: calc(var(--fw) / 1.5); }
-  .pair { grid-template-columns: 1fr 1fr; }
+  .entries > div { grid-template-columns: 2fr 3fr; }
 }
 
 /* Wide windows, one grid: the digits, then films and words in a column
@@ -278,6 +280,7 @@ footer { padding-block-end: 2rem !important; }
   .row { padding: calc(var(--h) * .5) var(--end) 0 var(--pad); }
   .about { margin-block-start: calc(var(--h) * .5); }
   .row > div > .lead { margin-block-start: -.2em; }
+  .entries { margin-block-start: calc(-1rem - 1px); }
 }
 
 /* ---------- 404 ---------- */
