@@ -13,7 +13,7 @@ site/
   films/       each film in two shapes and two formats, and its stills
   fonts/       Inter (variable, Latin subset, OFL licence) and digits.woff2,
                ten thin Inter digits for the years
-  og.png       1200x630 image shown when the site is shared
+  og-2.png     1200x630 image shown when the site is shared
   favicon.*, favicon-96x96.png, apple-touch-icon.png, icon-*.png, site.webmanifest
 ```
 
@@ -53,11 +53,11 @@ Then open http://localhost:8000. Use root-relative paths (`/styles.css`) in
   Drive and choose More > File information > Manage versions > Upload new
   version; the link stays the same. Don't upload it as a new file, because that
   gets a new link. `site/Victor_Kambi_2026_CV.pdf` stays for old direct links.
-- **Share image:** `concepts/share/og.html` is the source of `site/og.png`. Serve
+- **Share image:** `concepts/share/og.html` is the source of `site/og-2.png`. Serve
   the repo root, capture that page at 1200x630 and keep the PNG under 300 KB.
-  Apps cache it by URL, so give a changed image a new file name (`og-2.png`) in
-  `og:image`. Check the result at https://previewa.link/check?url=victorkambi.com.
-- **Icons:** every PNG and `favicon.ico` is drawn from `favicon.svg`. The Apple
+  Apps cache it by URL, so give a changed image a new file name (`og-3.png`) in
+  `og:image`. `og.png` is the first one, kept for links shared before 2027. Check the result at https://previewa.link/check?url=victorkambi.com.
+- **Icons:** the icon links carry `?v=`; bump it when they change. Every PNG and `favicon.ico` is drawn from `favicon.svg`. The Apple
   and maskable ones are full squares, because the phone rounds them itself.
 - **Layout:** the sizes at the top of `styles.css` follow from each other. On
   wide windows `--hold` is where a year stops, worked out so that a project's
