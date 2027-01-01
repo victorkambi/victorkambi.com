@@ -17,745 +17,273 @@
   size-adjust: 107.06%;
   unicode-range: U+0000-00FF, U+2000-206F;
 }
+/* Inter at its thinnest, ten digits only (1.6 KB), for the years. */
+@font-face {
+  font-family: 'Digits';
+  font-display: block;
+  src: url('/fonts/digits.woff2') format('woff2');
+  unicode-range: U+30-39;
+}
 
-/* Per-experience palettes: the active nav tab retints the whole site
-   (bg, text, borders, accents). Work is Platinum (#D9D9D9), About is
-   Strawberry (#FA5053). */
 :root {
-  --font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
-  --ease-out: cubic-bezier(.19, 1, .22, 1);
-  --ease-in-out: cubic-bezier(.45, 0, .4, 1);
-}
-/* Registered so palette changes blend instead of snapping: every
-   element using var(--text) etc. retints together with the page. */
-@property --bg { syntax: '<color>'; inherits: true; initial-value: #D9D9D9; }
-@property --bg-elevated { syntax: '<color>'; inherits: true; initial-value: #E8E8E8; }
-@property --text { syntax: '<color>'; inherits: true; initial-value: #171719; }
-@property --text-muted { syntax: '<color>'; inherits: true; initial-value: #171719; }
-@property --border { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --accent { syntax: '<color>'; inherits: true; initial-value: #171719; }
-@property --accent-soft { syntax: '<color>'; inherits: true; initial-value: transparent; }
-html {
-  transition: --bg .6s ease, --bg-elevated .6s ease, --text .6s ease, --text-muted .6s ease,
-    --border .6s ease, --accent .6s ease, --accent-soft .6s ease;
-}
-html[data-experience='work'] {
-  --bg: #D9D9D9;
-  --bg-elevated: #E8E8E8;
-  --text: #171719;
-  --text-muted: rgba(23, 23, 25, .7);
-  --border: rgba(23, 23, 25, .16);
-  --accent: rgba(23, 23, 25, .5);
-  --accent-soft: rgba(23, 23, 25, .08);
-  --nav-idle: rgba(23, 23, 25, .6);
-  --nav-active: #000000;
-}
-html[data-experience='about'] {
-  --bg: #F9D2D4;
-  --bg-elevated: #FFF1F1;
-  --text: #2A0407;
-  --text-muted: rgba(42, 4, 7, .72);
-  --border: rgba(42, 4, 7, .16);
-  --accent: #FF3B3F;
-  --accent-soft: rgba(255, 59, 63, .22);
-  --nav-idle: #C81018;
-  --nav-active: #000000;
-}
-/* Wide-gamut layer: same palettes authored in display-p3. */
-@supports (color: color(display-p3 1 0 0)) {
-  html[data-experience='work'] {
-    --bg: color(display-p3 0.851 0.851 0.851);
-    --bg-elevated: color(display-p3 0.91 0.91 0.91);
-    --text: color(display-p3 0.09 0.09 0.098);
-    --text-muted: color(display-p3 0.09 0.09 0.098 / .7);
-    --border: color(display-p3 0.09 0.09 0.098 / .16);
-    --accent: color(display-p3 0.09 0.09 0.098 / .5);
-    --accent-soft: color(display-p3 0.09 0.09 0.098 / .08);
-  }
-  html[data-experience='about'] {
-    --bg: color(display-p3 0.976 0.824 0.831);
-    --bg-elevated: color(display-p3 1 0.945 0.945);
-    --text: color(display-p3 0.165 0.016 0.027);
-    --text-muted: color(display-p3 0.165 0.016 0.027 / .72);
-    --border: color(display-p3 0.165 0.016 0.027 / .16);
-    --accent: color(display-p3 1 0.231 0.247);
-    --accent-soft: color(display-p3 1 0.231 0.247 / .22);
-    --nav-idle: color(display-p3 0.72 0.1 0.12);
-  }
+  color-scheme: light;
+  --bg: #fdfdfd;
+  --ink: #0a0a0a;
+  --soft: #5f5f64;
+  --line: #dcdcdf;
+
+  /* Text size and line. --base is the distance from the top of a line to
+     its baseline, which is how words are set level with the digits. */
+  --fs: clamp(1rem, .5rem + 1vw, 2.25rem);
+  --lh: calc(var(--fs) * 1.3);
+  --base: calc(var(--fs) * 1.014);
+
+  --pad: clamp(1.25rem, 3.4vw, 5.5rem);
+  --end: var(--pad);
+
+  /* The years. --n is the font size, --h the height of a digit, --w the
+     width of a pair, and --in pulls the first digit left by its own side
+     bearing so it lines up with the text. */
+  --n: 35vw;
+  --h: calc(var(--n) * .73);
+  --w: calc(var(--n) * 1.03);
+  --in: calc(var(--n) * -.04);
+
+  /* --hold is where a year stays while its projects pass: the top of its
+     digits. --fw and --fh are the size of a film. */
+  --hold: 1.25rem;
+  --gap: 1.25rem;
+  --col: calc(100vw - 2 * var(--pad));
+  --fw: min(var(--col), 52svh);
+  --fh: var(--fw);
 }
 
-/* Base */
-* {
-  box-sizing: border-box;
-}
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-size: 1rem;
-  line-height: 1.6;
+  color: var(--ink);
+  font: 500 var(--fs)/1.3 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  letter-spacing: -.011em;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
+h1, h2, h3, p, ul, dl, dt, dd { margin: 0; padding: 0; font: inherit; }
+h1, h2, h3, dt, .name { font-weight: 600; }
+ul { list-style: none; }
+p, dd { color: var(--soft); text-wrap: pretty; }
 a {
-  color: inherit;
-  text-decoration: none;
-}
-:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 3px;
-  border-radius: 0.25rem;
-}
-::selection {
-  background: var(--accent-soft);
-  color: var(--text);
-}
-/* Movement is opt-in: every transform or keyframe animation below sits in
-   a prefers-reduced-motion: no-preference query. Colour and opacity
-   transitions run for everyone. */
-
-/* Soft crossfade between index.html and 404.html where supported. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
-
-/* Page grid: rail + content, a third column for the About socials
-   from 80rem. */
-.wrap {
-  max-width: 36.25rem;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-@media (min-width: 64rem) {
-  .wrap {
-    max-width: 64rem;
-    display: grid;
-    grid-template-columns: minmax(0, 13rem) minmax(0, 36.25rem);
-    column-gap: 4.5rem;
-    justify-content: center;
-  }
-  .rail {
-    position: sticky;
-    top: 0;
-    align-self: start;
-  }
-  .content {
-    /* panels have their own 1.25rem top padding; offset so panel
-       content lines up with the name in the rail */
-    padding-top: 3.25rem;
-  }
-}
-/* From 72rem the content column runs to the right edge: Work uses it
-   for the preview stage, About (from 80rem) for the socials. */
-@media (min-width: 72rem) {
-  .wrap {
-    max-width: 84rem;
-    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
-  }
-  .content > .tab-panel:not(.work-panel),
-  .content > footer {
-    max-width: 36.25rem;
-  }
-}
-@media (min-width: 80rem) {
-  .content > .tab-panel.about-panel {
-    max-width: none;
-  }
-}
-
-/* Identity */
-.identity {
-  padding-top: 3rem;
-}
-@media (min-width: 64rem) {
-  .identity {
-    padding-top: 4.5rem;
-  }
-}
-.name {
-  font-size: 1.5rem;
-  font-weight: 500;
-  line-height: 2rem;
-  letter-spacing: -0.04em;
-  margin: 0 0 0.375rem;
-}
-.tagline {
-  font-size: 1.2rem;
-  font-weight: 400;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  text-wrap: pretty;
-  margin: 0;
-  color: var(--text);
-}
-.tagline-sub {
-  color: var(--text-muted);
-  margin: 0.5rem 0 1.75rem;
-}
-.tagline-sub a:hover {
+  color: var(--ink);
   text-decoration: underline;
-}
-
-/* Nav */
-nav.site {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.25rem;
-  padding: 0 0 1.5rem;
-  font-weight: 500;
-  font-size: 1.5rem;
-  line-height: 2rem;
-  letter-spacing: -0.01em;
-}
-nav.site a {
-  color: var(--nav-idle);
-  transition: opacity .15s ease, color .5s ease;
-}
-nav.site a:hover {
-  opacity: 0.75;
-}
-nav.site a.active {
-  /* Black or white, whichever has the stronger WCAG contrast
-     against the current experience background. */
-  color: var(--nav-active, var(--text));
-  opacity: 1;
-}
-
-/* Tab panels */
-.tab-panel {
-  padding: 1.25rem 0 3.5rem;
-  /* The panels share ids with the URL hash; keep the browser from
-     scrolling past the name when a page opens on #about. */
-  scroll-margin-top: 100vh;
-}
-/* The inactive panel is hidden="until-found": find-in-page can still reach
-   it, and script.js then switches tabs. Its box stays in the layout, so it
-   must have no padding, and no rule may set display on a [hidden] panel. */
-.tab-panel[hidden] {
-  padding: 0;
-}
-/* Tab transitions. The nav is a vertical list, so motion follows it:
-   moving down the list (Work → About) the old panel drifts up and the
-   new one rises from below; moving back up reverses that. --shift is
-   flipped by script.js via data-direction. */
-html {
-  --shift: 0.5rem;
-}
-html[data-direction='up'] {
-  --shift: -0.5rem;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .tab-panel.focus-out {
-    animation: panelOut .26s var(--ease-in-out) forwards;
-  }
-}
-@keyframes panelOut {
-  to {
-    opacity: 0;
-    filter: blur(4px);
-    transform: translateY(calc(var(--shift) * -1)) scale(0.99);
-  }
-}
-/* The incoming panel's content arrives line by line. script.js sets
-   --i on each child of a [data-stagger] container (counting from the
-   attribute's value, if any); the delay is capped
-   so long panels don't drag. */
-@media (prefers-reduced-motion: no-preference) {
-  :is(.tab-panel.focus-in[data-stagger], .tab-panel.focus-in [data-stagger]) > :not(.hover-highlight, .work-list),
-  .tab-panel.focus-in > .work-list > li > *,
-  .rail [data-stagger] > * {
-    /* backwards, not both: once finished the rows go back to their own
-       transitions (hover highlight, link hovers) untouched. */
-    animation: rise .7s var(--ease-out) backwards;
-    animation-delay: calc(min(var(--i, 0), 10) * 45ms + var(--stagger-base, 0ms));
-  }
-}
-@keyframes rise {
-  from {
-    opacity: 0;
-    filter: blur(4px);
-    transform: translateY(var(--shift));
-  }
-}
-/* First load only: the rail settles in just ahead of the content. */
-.rail [data-stagger] > * {
-  animation-duration: .9s;
-}
-html.is-loading .tab-panel.focus-in {
-  --stagger-base: 180ms;
-}
-html:not(.is-loading) .rail [data-stagger] > * {
-  animation: none;
-}
-.panel-title {
-  font-size: 1.5rem;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  margin: 0 0 0.25rem;
-  color: var(--text-muted);
-}
-
-/* Work list */
-.work-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.hover-list {
-  position: relative;
-}
-.hover-list .hover-highlight {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 0;
-  height: 0;
-  background: var(--bg-elevated);
-  border-radius: 0.875rem;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .10), 0 1px 3px rgba(0, 0, 0, .08);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 0;
-  transition: opacity .2s ease;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hover-list .hover-highlight {
-    transition: transform .55s cubic-bezier(.34, 1.56, .64, 1), width .55s cubic-bezier(.34, 1.56, .64, 1), height .55s cubic-bezier(.34, 1.56, .64, 1), opacity .2s ease;
-  }
-}
-.hover-list .row {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 1rem;
-  align-items: baseline;
-  padding: 0.625rem 0.75rem;
-  margin: 0 -0.75rem;
-  border-radius: 0.875rem;
-  line-height: 1.4;
-}
-.hover-list .row .title {
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--text);
-}
-.hover-list .row .year {
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
-}
-.hover-list .row .kind {
-  grid-column: 1 / -1;
-  font-size: 0.875rem;
-  color: var(--text-muted);
-}
-.arrow {
-  display: inline-block;
-  color: var(--text-muted);
-  transition: color .15s ease;
-}
-.hover-list a.row:is(:hover, :focus-visible) .arrow {
-  color: var(--text);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .arrow {
-    transition: translate .3s var(--ease-out), color .15s ease;
-  }
-  .hover-list a.row:is(:hover, :focus-visible) .arrow {
-    translate: 2px -2px;
-  }
-}
-
-/* Work previews. Each .row is followed by its .stage. On small or touch
-   screens the stage sits under its row; from 72rem with a mouse all the
-   stages stack in one frame on the right and script.js marks the one
-   that belongs to the current row with .is-active. The page stays
-   neutral, so the colour comes from the work. */
-.stage {
-  position: relative;
-  overflow: hidden;
-  container-type: inline-size;
-  aspect-ratio: 4 / 3;
-  margin: 0.25rem 0 1.75rem;
-  border-radius: 1rem;
-  background: var(--stage-bg);
-}
-.stage img {
-  position: absolute;
-  display: block;
-  height: auto;
-}
-.stage figcaption {
-  position: absolute;
-  left: 1rem;
-  top: 0.75rem;
-  font-size: 0.75rem;
-  line-height: 1.4;
-  color: #fff;
-}
-.stage-console { --stage-bg: #04054D; }
-.stage-jirani { --stage-bg: #55568A; }
-.stage-deck { --stage-bg: #F2C572; }
-.stage-mobile { --stage-bg: #E88C00; }
-.stage-website { --stage-bg: #C5C6E0; }
-.stage-walenje { --stage-bg: #A4FEEF; }
-
-.stage-console img {
-  left: 10%;
-  top: 14%;
-  width: 118%;
-  border-radius: 0.625rem;
-}
-.stage-website img {
-  left: 10%;
-  top: 16%;
-  width: 112%;
-  border-radius: 0.625rem;
-  box-shadow: 0 1.5rem 3rem -1rem rgba(4, 5, 77, .45);
-}
-.stage-deck img {
-  left: 7%;
-  top: 50%;
-  width: 86%;
-  translate: 0 -50%;
-  border-radius: 0.375rem;
-  box-shadow: 0 1.5rem 3rem -1rem rgba(74, 45, 0, .5);
-}
-.stage :is(.back, .front) {
-  width: 38%;
-}
-.stage .back {
-  left: 9%;
-  top: 22%;
-}
-.stage .front {
-  right: 9%;
-  top: 10%;
-}
-.stage-mobile img {
-  filter: drop-shadow(0 1rem 1.5rem rgba(74, 45, 0, .28));
-}
-.stage-jirani img {
-  border-radius: 11% / 5.1%;
-  box-shadow: 0 0 0 0.25rem #111, 0 1.5rem 3rem -1rem rgba(4, 5, 77, .5);
-}
-
-@media (min-width: 72rem) and (hover: hover) {
-  .work-panel:not([hidden]) {
-    display: grid;
-    grid-template-columns: minmax(20rem, 25rem) minmax(0, 1fr);
-    /* title + one row per item, then slack for the taller stage */
-    grid-template-rows: repeat(7, auto) 1fr;
-    column-gap: clamp(3rem, 5vw, 4.5rem);
-  }
-  /* Rows and stages are placed on the panel's grid, not inside the list. */
-  .work-list,
-  .work-list > li {
-    display: contents;
-  }
-  .work-panel :is(.panel-title, .row) {
-    grid-column: 1;
-  }
-  .work-panel .stage {
-    grid-column: 2;
-    grid-row: 1 / -1;
-    aspect-ratio: auto;
-    height: clamp(26rem, 100dvh - 9rem, 38rem);
-    margin: 0;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity .3s ease, visibility 0s linear .3s;
-  }
-  .work-panel .stage.is-active {
-    z-index: 1;
-    opacity: 1;
-    visibility: visible;
-    transition-delay: 0s;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .stage img {
-      transform: translateY(1.25rem);
-      transition: transform .7s var(--ease-out);
-    }
-    .stage.is-active img {
-      transform: none;
-    }
-    .stage.is-active .front {
-      transition-delay: .05s;
-    }
-  }
-  /* The frame is taller than wide here, so devices get bigger. */
-  .stage-console img { top: 22%; width: 118%; }
-  .stage-website img { top: 20%; width: 130%; }
-  .stage :is(.back, .front) { width: 43%; }
-  .stage .back { left: 5%; top: 24%; }
-  .stage .front { right: 5%; top: 12%; }
-  .stage-jirani .back { top: 29%; }
-}
-
-/* About */
-.about-socials {
-  line-height: 1.5;
-  padding-bottom: 2rem;
-  margin-bottom: 2.25rem;
-  border-bottom: 1px solid var(--border);
-}
-.about-socials ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.about-socials li {
-  display: flex;
-}
-.about-socials a:not(.about-cv) {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 6rem minmax(0, 1fr);
-  padding: 0.375rem 0;
-}
-.about-socials .service {
-  color: var(--text-muted);
-}
-.about-socials .handle {
-  font-weight: 500;
-  overflow-wrap: anywhere;
-  text-decoration: underline transparent;
+  text-decoration-color: #b4b4b9;
   text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  transition: text-decoration-color .15s ease;
+  text-underline-offset: .2em;
 }
-.about-socials a:is(:hover, :focus-visible) .handle {
-  text-decoration-color: currentColor;
+a:hover { text-decoration-color: currentColor; }
+.arrow { display: inline-block; font-weight: 400; }
+:where(a, button):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.vh { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; font-size: 1rem; }
+.digits {
+  display: block;
+  font-family: 'Digits', 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: var(--n);
+  line-height: .73;
+  letter-spacing: -.05em;
+  white-space: nowrap;
 }
-.about-socials a.about-cv {
-  margin-top: 1.25rem;
-  padding: 0.5rem 1.125rem;
-  border-radius: 99px;
-  background: var(--text);
-  color: var(--bg-elevated);
-  font-weight: 500;
-  transition: background .2s ease;
-}
-.about-socials a.about-cv:hover {
-  background: var(--nav-idle);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .about-socials a.about-cv {
-    transition: background .2s ease, scale .15s ease-out;
-  }
-  .about-socials a.about-cv:active {
-    scale: 0.97;
-  }
-}
-.about-body > p {
-  max-width: 54ch;
-  margin: 0 0 0.875rem;
-}
-.about-body > p.lead {
-  max-width: none;
-  margin-bottom: 1.5rem;
-  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.75rem);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
-  text-wrap: pretty;
-}
-.about-body > p a {
-  color: color-mix(in srgb, var(--text) 73%, transparent);
-  position: relative;
-  z-index: 1;
-  transition: color .15s ease;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--text) 25%, transparent);
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1.5px;
-}
-.about-body > p a::before {
-  content: '';
-  position: absolute;
-  inset: -0.125rem -0.25rem;
-  background: var(--bg-elevated);
-  border-radius: 0.375rem;
-  border: 1px solid var(--border);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .10), 0 1px 3px rgba(0, 0, 0, .08);
-  opacity: 0;
-  z-index: -1;
-  transition: opacity .2s ease;
-  pointer-events: none;
-}
-.about-body > p a:hover {
-  color: var(--nav-idle);
-  text-decoration: none;
-}
-.about-body > p a:hover::before {
-  opacity: 1;
-}
-/* At 80rem+ the page grid adds a third column and .content lets this
-   panel span columns two and three, so the socials move from the top
-   of the panel to its right-hand side.  */
-@media (min-width: 80rem) {
-  .about-panel:not([hidden]) {
-    display: grid;
-    grid-template-columns: 36.25rem minmax(0, 1fr);
-    column-gap: 4.5rem;
-    align-items: start;
-  }
-  .about-body {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .about-socials {
-    grid-column: 2;
-    grid-row: 1;
-    padding-bottom: 0;
-    margin-bottom: 0;
-    border-bottom: 0;
-  }
-}
-.about-sub {
-  margin-top: 3rem;
-}
-.about-sub .panel-title {
-  padding-bottom: 0.625rem;
-  margin-bottom: 0.5rem;
-  border-bottom: 1px solid var(--border);
-}
-/* Facts sit in a narrow left column, content on the right, so dates and
-   skill groups can be scanned down one edge. */
-.about-sub .row,
-.skills-list > div {
+
+/* ---------- Masthead and menu ---------- */
+.masthead { padding: 1.5rem calc(var(--pad) + 4rem) 2.25rem var(--pad); }
+.masthead a { text-decoration: none; }
+.masthead a:hover { text-decoration: underline; }
+.tagline { max-inline-size: 22em; margin-block-start: .5em; text-wrap: balance; }
+.menu-button {
+  position: fixed;
+  z-index: 5;
+  inset: 1rem calc(var(--pad) - .25rem) auto auto;
+  inline-size: 3rem;
+  block-size: 3rem;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  padding: 0.75rem 0;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
 }
-@media (min-width: 40rem) {
-  .about-sub .row,
-  .skills-list > div {
-    grid-template-columns: 8.5rem minmax(0, 1fr);
-  }
-  .about-sub .row > :not(.year) {
-    grid-column: 2;
-  }
-  .about-sub .row > .year {
-    grid-row: 1;
-  }
-}
-.about-sub .title {
+.menu-button svg { inline-size: 1.375rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
+#menu {
+  position: fixed;
+  inset: 4.5rem calc(var(--pad) - .25rem) auto auto;
   margin: 0;
-  font-size: inherit;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--text);
+  padding: .5rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--bg);
+  font-weight: 600;
 }
-.about-sub .year {
-  font-size: 0.875rem;
-  line-height: 1.6rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
+#menu a { display: flex; gap: .25em; align-items: center; min-block-size: 2.75rem; min-inline-size: 6rem; }
+
+/* ---------- Timeline ----------
+   Small screens: the year is a band at the top, and its projects pass
+   underneath it. */
+.timeline { position: relative; }
+main { position: relative; padding-inline: var(--pad); }
+.century { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.century .digits {
+  position: sticky;
+  inset-block-start: 0;
+  padding: var(--hold) 0 0 calc(var(--pad) + var(--in));
+  block-size: calc(var(--h) + var(--hold) + 1.25rem);
+  background: linear-gradient(var(--bg) calc(100% - 1.25rem), transparent);
 }
-.about-sub :is(.meta, .school) {
-  font-size: 0.875rem;
-  color: var(--text-muted);
+.year { padding-block-start: var(--hold); }
+.track { display: contents; }
+.track .digits {
+  position: sticky;
+  z-index: 2;
+  inset-block-start: var(--hold);
+  inline-size: fit-content;
+  margin-inline-start: calc(var(--w) + var(--in));
 }
-.about-sub .summary {
-  margin-top: 0.375rem;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  max-width: 50ch;
-  text-wrap: pretty;
+.projects { padding-block-start: 1.25rem; }
+.project + .project { margin-block-start: 4rem; }
+.year + .year {
+  margin-block-start: 3.5rem;
+  padding-block-start: calc(var(--hold) + 1.5rem);
+  scroll-margin-block-start: -1.5rem;
+  background: linear-gradient(var(--line), var(--line)) no-repeat 0 0 / 100% 1px;
 }
-.lang-line {
-  margin: 0;
-  padding: 0.75rem 0;
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.375rem;
+.job .words { padding-block-start: 1.5rem; }
+
+/* A project: its film, then its name and where to find it, then a few words. */
+.film {
+  position: relative;
+  inline-size: var(--fw);
+  block-size: var(--fh);
+  border-radius: .25rem;
+  background: var(--field);
+  overflow: clip;
 }
-.lang-level {
-  color: var(--text-muted);
-  font-size: 0.875rem;
+.film :is(img, video) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.film video { opacity: 0; transition: opacity .2s; }
+.film.is-live video { opacity: 1; }
+.film:has(.hold:not([hidden])) { cursor: pointer; }
+.words { display: grid; grid-template-columns: 1fr auto; column-gap: 1.5rem; }
+.project .words { inline-size: min(100%, max(var(--fw), 20rem)); padding-block-start: var(--gap); }
+.words > p { grid-column: 1 / -1; max-inline-size: 27em; }
+.words small { font-size: inherit; color: var(--soft); }
+.words a { position: relative; align-self: start; scroll-margin-block: calc(var(--h) + 3rem) 2rem; }
+.words a::after { content: ''; position: absolute; inset: -.7rem -.5rem; } /* room for a thumb */
+
+/* One button, shown on every film, holds or runs them all. */
+.hold {
+  position: absolute;
+  inset: auto auto .25rem .25rem;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, #fdfdfde6 0 64%, transparent 67%);
+  color: var(--ink);
+  cursor: pointer;
 }
-.lang-dot {
-  color: var(--text-muted);
-}
-.skills-list {
-  margin: 0;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-.skills-list > div {
-  padding: 0.5rem 0;
-}
-.skills-list dd {
-  margin: 0;
-}
-.skill-key {
-  color: var(--text-muted);
+.hold[hidden] { display: none; }
+.hold:hover { background: radial-gradient(circle closest-side, var(--ink) 0 64%, transparent 67%); color: #fff; }
+.hold:focus-visible { outline-offset: -4px; border-radius: 50%; }
+.hold svg { inline-size: 1.25rem; stroke: currentColor; stroke-linecap: round; }
+.hold .pause { stroke-width: 2; }
+.hold .play { fill: currentColor; stroke: none; }
+.hold .play, .is-held .hold .pause { display: none; }
+.is-held .hold .play { display: inline; }
+
+/* ---------- About and contact ---------- */
+.row { padding: 3.5rem var(--pad) 0; display: grid; gap: 1rem; }
+.about { margin-block-start: 5rem; }
+.row > div > p + p { margin-block-start: 1em; }
+.row > div > p { max-inline-size: 30em; }
+.row > div > .lead { max-inline-size: 20em; color: var(--ink); font-size: clamp(1.5rem, 1rem + 2.1vw, 4rem); line-height: 1.16; letter-spacing: -.028em; text-wrap: pretty; }
+.lead + p { margin-block-start: 1.5em; }
+.pair { display: grid; gap: 1.5rem 2rem; }
+.profiles { display: flex; flex-wrap: wrap; gap: 0 1.5em; margin-block-start: .75em; }
+.profiles a { display: inline-flex; align-items: center; min-block-size: 2.75rem; min-inline-size: 1.5rem; }
+footer { padding-block-end: 2rem !important; }
+.sign-off { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2em; max-inline-size: none !important; margin-block-start: 5rem !important; }
+
+/* A tablet held upright has room for the wide film. */
+@media (min-width: 48rem) {
+  :root { --fw: min(var(--col), 75svh); --fh: calc(var(--fw) / 1.5); }
+  .pair { grid-template-columns: 1fr 1fr; }
 }
 
-/* 404: the message sits above the homepage's Work list (pulled in by
-   script.js), so the panel gap is tighter than between tabs. */
-.tab-panel.not-found {
-  padding-bottom: 1.25rem;
-}
-.not-found-line {
-  font: inherit;
-  max-width: 54ch;
-  margin: 0 0 0.875rem;
+/* Wide windows, one grid: the digits, then films and words in a column
+   that starts where the digits end. */
+@media (min-width: 64rem), (min-width: 40rem) and (orientation: landscape) {
+  :root {
+    --n: min(22.5vw, 45svh);
+    --end: max(2rem, var(--pad));
+    --gutter: calc(var(--n) * .07);
+    --side: calc(var(--w) * 2 + var(--in));
+    --space: calc(var(--h) * .2);
+    --gap: calc(var(--h) * .11);
+    --col: calc(100vw - var(--pad) - var(--end) - var(--side) - var(--gutter));
+    /* A film, its name and three lines of words fit the window together,
+       and the name stands on the baseline of the digits. */
+    --cap: calc(var(--lh) * 4);
+    --fh: min(var(--col) / 1.5, 100svh - 5.5rem - var(--gap) - var(--cap));
+    --fw: calc(var(--fh) * 1.5);
+    --top: max(4.5rem, (100svh - var(--fh) - var(--gap) - var(--cap)) * .36);
+    --lead: calc(var(--fh) + var(--gap) + var(--base) - var(--h));
+    --hold: calc(var(--top) + var(--lead));
+  }
+  .menu-button { display: none; }
+  /* Name and links hold above the century, and leave together with it. */
+  .masthead { position: absolute; z-index: 3; inset: 0 auto var(--space) 0; inline-size: 100%; padding: 0 0 0 var(--pad); pointer-events: none; }
+  .pin { position: sticky; inset-block-start: 0; inline-size: calc(var(--w) + var(--in) - 1em); block-size: calc(var(--hold) + var(--h)); padding-block-start: 1.75rem; }
+  .pin a { pointer-events: auto; }
+  #menu { position: static; display: flex; flex-wrap: wrap; gap: 0 1em; inline-size: auto; padding: 0; margin-block-start: .5em; border: 0; border-radius: 0; background: none; overflow: visible; color: inherit; font-weight: 500; }
+  #menu a { min-block-size: 0; min-inline-size: 0; padding-block: .2em; }
+  #menu a[href='#work'] { display: none; } /* these links are only here while the work is */
+  .tagline { position: absolute; inset: 1.75rem auto auto calc(var(--pad) + var(--side) + var(--gutter)); inline-size: var(--col); max-inline-size: none; margin: 0; }
+
+  .year, .row { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); column-gap: var(--gutter); }
+  main { padding: calc(var(--top) - var(--space)) var(--end) 0 var(--pad); }
+  .century { inset: var(--hold) auto var(--space) calc(var(--pad) + var(--in)); }
+  .century .digits { inset-block-start: var(--hold); padding: 0; block-size: auto; background: none; }
+  .year, .year + .year { margin: 0; padding-block: var(--space); scroll-margin-block-start: calc(var(--top) - var(--space)); }
+  .year + .year { background: linear-gradient(var(--line), var(--line)) no-repeat var(--w) 0 / 100% 1px; }
+  .year.job { scroll-margin-block-start: calc(var(--hold) - var(--space)); }
+  /* A year's digits hold for as long as its projects last. The bar under
+     them is cut off where the projects end, so it runs out with them. */
+  .track { display: block; clip-path: inset(calc(var(--h) * -.1) -1rem); }
+  .year:not(.job) .digits { margin-block-start: var(--lead); }
+  .year:not(.job) .digits::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--h) * 1.135) auto auto calc(var(--n) * .5);
+    inline-size: calc(var(--n) * .05);
+    block-size: calc(100lvh - var(--hold) - var(--h) * 1.135);
+    background: currentColor;
+  }
+  .projects { padding: 0; }
+  .project + .project { margin-block-start: calc(var(--h) * .6); }
+  .project .words { inline-size: var(--fw); }
+  .job .words { align-content: start; padding-block: calc(var(--h) - var(--base)) var(--space); }
+  .row { padding: calc(var(--h) * .5) var(--end) 0 var(--pad); }
+  .about { margin-block-start: calc(var(--h) * .5); }
+  .row > div > .lead { margin-block-start: -.2em; }
 }
 
-/* Footer */
-footer {
-  padding: 1.5rem 0 3rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--text-muted);
-}
-#local-time {
-  font-variant-numeric: tabular-nums;
-}
-.p3-note {
-  display: none;
-  max-width: 46ch;
-  margin: 0.75rem 0 0;
-  line-height: 1.55;
-}
-.p3-note code {
-  font-family: inherit;
-  color: var(--text);
-}
-@supports (color: color(display-p3 1 0 0)) {
-  .p3-note {
-    display: block;
-  }
-}
-
-/* Windows High Contrast and similar: backgrounds and shadows are dropped
-   and links share one colour, so state needs lines instead. */
-@media (forced-colors: active) {
-  nav.site a.active {
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-  }
-  .hover-list .hover-highlight {
-    border: 2px solid Highlight;
-  }
-  .stage {
-    outline: 1px solid CanvasText;
-    outline-offset: -1px;
-  }
-  .about-socials a.about-cv {
-    outline: 1px solid LinkText;
-  }
-  .about-socials a.about-cv:focus-visible {
-    outline: 3px solid Highlight;
-  }
-}
+/* ---------- 404 ---------- */
+.missing { min-block-size: 100svh; display: grid; grid-template-rows: auto 1fr; }
+.missing main { align-self: end; padding-block-end: 2rem; }
+.missing .masthead { position: static; inline-size: auto; padding-block-start: 1.75rem; }
+.missing .masthead a { pointer-events: auto; }
+.missing .digits { color: var(--ink); --n: min(44vw, 70svh); margin-inline-start: calc(var(--n) * -.04); }
+.missing .words { display: block; padding-block-start: 2rem; }

@@ -1,54 +1,33 @@
 <!doctype html>
-<html lang="en" data-experience="work" class="is-loading">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="text-scale" content="scale" />
     <title>Page not found — Victor Kambi</title>
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#D9D9D9" />
+    <meta name="theme-color" content="#fdfdfd" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png" />
     <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/digits.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=20261229" />
-    <script src="/script.js?v=20261229" defer></script>
+    <link rel="stylesheet" href="/styles.css?v=20270101" />
   </head>
-  <body>
-    <div class="wrap">
-      <div class="rail">
-        <div class="identity" data-stagger>
-          <p class="name"><a href="/">Victor Kambi</a></p>
-          <p class="tagline">I design and engineer at the intersection of form and function.</p>
-          <p class="tagline tagline-sub">Currently, Product Engineer
-            <a href="https://tajji.tech" target="_blank" rel="noopener">@Tajji.</a>
-          </p>
-        </div>
-        <nav class="site" aria-label="Sections" data-stagger="3">
-          <a href="/#work">Work</a>
-          <a href="/#about">About</a>
-        </nav>
+  <body class="missing">
+    <header class="masthead">
+      <p class="name"><a href="/">Victor Kambi</a></p>
+      <p>Product Engineer <a href="https://tajji.tech" target="_blank" rel="noopener">@Tajji</a></p>
+    </header>
+    <main>
+      <p class="digits" aria-hidden="true">404</p>
+      <div class="words">
+        <h1>This page isn’t here.</h1>
+        <p>It may have moved, or the link may be mistyped.</p>
+        <p><a href="/">Back to work</a></p>
       </div>
-
-      <main class="content">
-        <section class="tab-panel hover-list focus-in not-found" data-stagger aria-labelledby="not-found-title">
-          <p class="panel-title">404</p>
-          <h1 id="not-found-title" class="not-found-line">This page isn’t here. It may have moved, or the link may be mistyped.</h1>
-          <a class="row" href="/">
-            <span class="title">Back to work</span>
-            <span class="kind">victorkambi.com</span>
-          </a>
-        </section>
-        <div data-include="#work"></div>
-
-        <footer>
-          <div>Cultivate diligently</div>
-          <div id="local-time"></div>
-          <p class="p3-note">Colors on this website make use of the wide P3 color space to produce rich, deep, amazing color when viewed in a web browser that supports the <code>color(display-p3 R G B)</code> CSS function, like for example Safari, in combination with a wide-gamut display.</p>
-        </footer>
-      </main>
-    </div>
+    </main>
   </body>
 </html>
