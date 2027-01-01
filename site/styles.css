@@ -239,9 +239,10 @@ footer { padding-block-end: 2rem !important; }
     /* A film, its name and three lines of words fit the window together,
        and the name stands on the baseline of the digits. */
     --cap: calc(var(--lh) * 4);
-    --fh: min(var(--col) / 1.5, 100svh - 5.5rem - var(--gap) - var(--cap));
+    --tag: calc(2.5rem + var(--lh) * 2); /* the tagline above the first film, on two lines */
+    --fh: min(var(--col) / 1.5, 100svh - var(--tag) - 1rem - var(--gap) - var(--cap));
     --fw: calc(var(--fh) * 1.5);
-    --top: max(4.5rem, (100svh - var(--fh) - var(--gap) - var(--cap)) * .36);
+    --top: max(var(--tag), (100svh - var(--fh) - var(--gap) - var(--cap)) * .36);
     --lead: calc(var(--fh) + var(--gap) + var(--base) - var(--h));
     --hold: calc(var(--top) + var(--lead));
   }
